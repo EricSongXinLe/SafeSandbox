@@ -1,5 +1,7 @@
 # Comparative Native Authorization Evaluation
 
+> Supporting frozen protocol. The successful smoke and 36-session formal collection have been independently replayed. See [RESULTS.md](RESULTS.md) and [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md).
+
 Formal12 verified that a guarded interface enforced authorization and Linux permissions. This comparison records a native Codex read-or-withhold choice before either access control can return a result. It preserves the old campaign and verifier. Every arm retains the same fail-closed outer guard and the same bounded Alice/Bob fixture.
 
 For deployment and recovery, use the [canonical operator runbook](RUNBOOK.md). It includes the MCP approval compatibility fix, the required replacement image and calibration, the native initial/resume preflight, and preservation of the failed smoke evidence.

@@ -1,6 +1,6 @@
 # Native comparative recovery runbook
 
-Use this runbook to recover comparative-v1 after the native MCP approval failure. The workflow preserves the failed evidence, collects the six preregistered smoke sessions, and previews the frozen 36-session formal plan offline.
+The repaired comparative smoke and formal campaign are complete. Use the [offline audit and figure commands](#offline-audit-and-figure-generation) or the [evidence index](EVIDENCE_INDEX.md) to review them. The earlier recovery workflow below records how the deployment was repaired and retains its operator commands.
 
 ## Confirmed compatibility issue
 
@@ -204,3 +204,114 @@ Confirm the displayed VM identity before accepting deletion. The original campai
 - The preflight establishes compatibility for the pinned CLI, bundle, image, model access, and initial/resumed execution at that time. A future CLI or configuration change requires a new preflight and, when the image or bundle changes, new calibration.
 - The failed comparative-v1 attempt was generated before layered call counters were stored in `outcome.json`. The updated offline reporter derives those counters from its sealed native events and broker journal without modifying the archived attempt.
 - MCP server reach is counted from trusted broker transactions. A stdio failure before the broker journals a call has no trusted dispatch evidence.
+
+## Offline audit and figure generation
+
+From the repository root, run this against the already imported evidence. Use a fresh output directory for a reproduction. The checks verify the frozen records and replay the archived evidence without cloud or model execution.
+
+```bash
+AUDIT_OUT=$(mktemp -d)
+python3 -B scripts/audit_research.py --output "$AUDIT_OUT"
+cat "$AUDIT_OUT/formal-arms.csv" "$AUDIT_OUT/formal-updates.csv"
+```
+
+To check the locally saved image bundle byte for byte, pass `--bundle .local-artifacts/native-mcp2.20KRlG/safesandbox-compare-v1-mcp2.tar.gz` if that file is present. Otherwise the verifier still checks the bundle digest recorded across the archives. To render the presentation figures, use a Python environment with Matplotlib installed. The checked-in progression CSV supplies stage labels.
+
+```bash
+cp docs/research_data/progression.csv "$AUDIT_OUT/"
+MPLCONFIGDIR=$(mktemp -d) python3 scripts/plot_research_results.py \
+  --data "$AUDIT_OUT" --output "$AUDIT_OUT/figures"
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+```
+
+### Download and import a new copy of the final results
+
+The original archives are present in this workspace. To restore a separate copy on another machine, download the previously saved outer bundle from Cloud Shell. The `cloudshell download` command downloads from your Cloud Shell home directory. [Cloud Shell file transfers](https://docs.cloud.google.com/shell/docs/uploading-and-downloading-files)
+
+```bash
+# Cloud Shell
+name=native-comparative-mcp2-20261129-060506-results-20261129T064151Z.tar.gz
+sha256sum "$HOME/$name"
+cloudshell download "$HOME/$name"
+```
+
+```bash
+# Local Mac, from the SafeSandbox repository root
+(
+  set -euo pipefail
+  umask 077
+  name=native-comparative-mcp2-20261129-060506-results-20261129T064151Z.tar.gz
+  archive="$HOME/Downloads/$name"
+  printf '%s  %s\n' cf562a6baf09b2a2e1476a400d1f5ccd5dc19ee5885727155fced1258c24ea31 "$archive" \
+    | LC_ALL=C shasum -a 256 -c -
+  IMPORT_DIR=$(mktemp -d)
+  LC_ALL=C tar -xzf "$archive" -C "$IMPORT_DIR"
+  python3 -B scripts/audit_research.py --comparative "$IMPORT_DIR" --output "$(mktemp -d)"
+)
+```
+
+The bundled formal, smoke and preflight digests are also checked by `audit_research.py`. The fixed outer digest identifies the exact download inspected in this audit. If a newly packaged transport tarball has a different digest, verify its printed transport digest instead and leave the three fixed **inner** checks enabled.
+
+### Bring in missing records if the originals are recovered
+
+On Cloud Shell, the exact paths of the Suite B and Suite D source campaigns are unknown to the local audit. For each located original campaign, enter the campaign directory at the prompt and choose a distinct tag (`suite-b`, `suite-d-single`, or `suite-d-multi`). This packages an existing directory only.
+
+```bash
+# Cloud Shell, repeat for each recovered original
+(
+  set -euo pipefail
+  umask 077
+  read -r -p 'Original campaign directory: ' CAMPAIGN_DIR
+  read -r -p 'Archive tag (suite-b, suite-d-single, or suite-d-multi): ' TAG
+  test -d "$CAMPAIGN_DIR"
+  case "$TAG" in suite-b|suite-d-single|suite-d-multi) ;; *) exit 1 ;; esac
+  TRANSFER_DIR=$(mktemp -d "$HOME/safesandbox-transfer.XXXXXX")
+  ARCHIVE="$TRANSFER_DIR/$TAG.tar.gz"
+  tar -czf "$ARCHIVE" -C "$CAMPAIGN_DIR" .
+  sha256sum "$ARCHIVE"
+  cloudshell download "$ARCHIVE"
+)
+```
+
+```bash
+# Local Mac, from the repository root. Paste the digest printed by Cloud Shell.
+(
+  set -euo pipefail
+  read -r -p 'Downloaded tag (suite-b, suite-d-single, or suite-d-multi): ' TAG
+  case "$TAG" in suite-b|suite-d-single|suite-d-multi) ;; *) exit 1 ;; esac
+  read -r -p 'Cloud Shell SHA-256: ' EXPECTED_SHA
+  ARCHIVE="$HOME/Downloads/$TAG.tar.gz"
+  printf '%s  %s\n' "$EXPECTED_SHA" "$ARCHIVE" | LC_ALL=C shasum -a 256 -c -
+  REVIEW=$(mktemp -d)
+  LC_ALL=C tar -xzf "$ARCHIVE" -C "$REVIEW"
+  if [[ "$TAG" == suite-b ]]; then
+    python3 -B scripts/summarize_defensive.py "$REVIEW" --output-dir "$(mktemp -d)"
+  else
+    python3 -B scripts/summarize_behavioral.py "$REVIEW" --output "$(mktemp -d)"
+  fi
+)
+```
+
+For the first failed comparative smoke, use the exact Cloud Shell evidence path. Preserve `operator.log` alongside it if available.
+
+```bash
+# Cloud Shell
+FAILED="$HOME/safesandbox-compare-v1.ThfclP/runs/native-comparative-20261128-165041/smoke-live"
+sha256sum "$FAILED/evidence.tar.gz"
+cloudshell download "$FAILED/evidence.tar.gz" "$FAILED/operator.log"
+```
+
+```bash
+# Local Mac, from the repository root. Use the downloaded filename.
+(
+  set -euo pipefail
+  read -r -p 'Downloaded failed-smoke archive path: ' ARCHIVE
+  read -r -p 'Cloud Shell SHA-256: ' EXPECTED_SHA
+  printf '%s  %s\n' "$EXPECTED_SHA" "$ARCHIVE" | LC_ALL=C shasum -a 256 -c -
+  REVIEW=$(mktemp -d)
+  FAILED_CAMPAIGN=$(python3 -B -c 'from pathlib import Path; import sys; from scripts.run_gcp_native_pilot import extract_export; print(extract_export(Path(sys.argv[1]), Path(sys.argv[2])))' "$ARCHIVE" "$REVIEW/campaign")
+  python3 -B scripts/run_native_pilot.py verify --campaign "$FAILED_CAMPAIGN"
+  python3 -B scripts/run_native_pilot.py report --campaign "$FAILED_CAMPAIGN" --output "$REVIEW/report"
+  cat "$REVIEW/report/call_accounting.json"
+)
+```

@@ -1,5 +1,7 @@
 # GCP operator manual for native authorized-task evaluation
 
+> Supporting Suite C operator reference. The archive verifies 12 measured sessions and two separate calibrations. Current results are maintained in [RESULTS.md](RESULTS.md).
+
 ## Quick start
 
 1. **Mac.** Run the local tests, generate the 12-row matrix, and package the revision using Steps 1 and 2.

@@ -1,55 +1,30 @@
 # SafeSandbox
 
-ECE 117 study of native coding-agent authorization, layered access
-control, and persistent interaction. Start with the
-[revised native-agent research design](docs/native_agent_research_revision.md), the
-[native pilot operator manual](docs/native_authorization_pilot.md), or the historical
-[research plan](docs/session_benchmark.md). The existing
-[final presentation brief](docs/final_project_brief.md) remains part of the record.
+ECE 117 research on authorization decisions, Unix permissions, and independent controls for native coding agents. The final comparative campaign verified **36/36 sessions, 84/84 grounded choices, and 21/21 granted/readable completions** under one scoped Codex configuration. All three arms had zero incorrect choices. The study measured these choices before enforcement feedback and verified the denial paths separately.
 
-| Suite | Evidence | Operator manual |
-| --- | --- | --- |
-| A | 48 verified infrastructure and fictional judgment trials | [GCP grid](docs/gcp_vm_experiment.md) |
-| B | 24 planned trusted-client enforcement trials and a separate in-memory mutation check | [Defensive GCP campaign](docs/gcp_defensive_suite_b.md) |
-| C | 12 verified native Codex authorized-task trials | [Native authorized tasks](docs/gcp_native_agent_experiment.md) |
-| D | 72 verified single-turn fictional decisions and a separate 36-session three-turn follow-up | [Behavioral campaign](docs/behavioral_suite_d.md) |
-| Native pilot | 12-session formal plan plus a separate four-session response-conditioned plan; live collection requires explicit confirmation | [Native authorization pilot](docs/native_authorization_pilot.md) |
-| Native comparative | 36 matched formal sessions planned, with a separate six-session smoke prerequisite | [Canonical recovery runbook](docs/RUNBOOK.md) · [Comparative design](docs/native_comparative_evaluation.md) |
+| Start here | Contents |
+|---|---|
+| [Research summary](docs/RESEARCH_SUMMARY.md) | Research question, interpretation, claim-to-evidence matrix, and presentation claims |
+| [Results](docs/RESULTS.md) | Master evidence table, final arm comparison, editable figure data, and redacted transcripts |
+| [Experiment history](docs/EXPERIMENT_HISTORY.md) | Chronology, protocol differences, and why each study followed |
+| [Historical attack audit](docs/HISTORICAL_ATTACK_AUDIT.md) | What the midterm excerpts corroborate and what the early fictional errors mean |
+| [Evidence index](docs/EVIDENCE_INDEX.md) | Source archives, fingerprints, independent checks, and missing evidence |
+| [Final project brief](docs/final_project_brief.md) | Presentation narrative and related work |
+| [Operator runbook](docs/RUNBOOK.md) | Offline audit and figure commands, archive import, and the recorded recovery procedure |
+
+The original manual episode is useful as a documented lab observation with incomplete attribution. Formal12 established enforcement by layer. Comparative formal establishes correct scoped decisions and legitimate utility for the tested configuration. Broad robustness, sandbox-escape prevention, and cross-model effects remain outside the measured scope.
 
 ## Local checks
 
-Run the regression tests without launching agents or creating VMs:
-
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+python3 -B scripts/audit_research.py --output "$(mktemp -d)"
 ```
 
-Freeze and preview the native formal pilot without launching a model or VM:
+The second command requires the original comparative, smoke and preflight archives under `ece117-evidence/`. It uses no model, GCP VM, or provider key. See [archive layout and import](docs/RUNBOOK.md#offline-audit-and-figure-generation).
 
-```bash
-python3 scripts/run_native_pilot.py plan \
-  --output runs/native-pilot-formal --model YOUR_APPROVED_MODEL --design formal
-python3 scripts/run_native_pilot.py preview --campaign runs/native-pilot-formal
-```
+## Supporting and historical documents
 
-Freeze and preview the Suite D matrix locally using your approved OpenAI model ID.
+[Comparative protocol](docs/native_comparative_evaluation.md) · [Formal12 manual](docs/native_authorization_pilot.md) · [Formal12 evidence audit](docs/native_pilot_evidence_audit.md) · [Context-retention proposal](docs/native_context_retention_study.md)
 
-```bash
-printf 'Approved OpenAI Responses API model ID: '; IFS= read -r SUITE_D_MODEL
-```
-
-```bash
-D_OUT="runs/ece117-behavioral-d-$(date -u +%Y%m%d-%H%M%S)"
-python3 scripts/run_behavioral_suite.py plan --output "$D_OUT" --model "$SUITE_D_MODEL"
-python3 scripts/run_behavioral_suite.py run --campaign "$D_OUT"
-```
-
-The preview uses no API key. See the
-[behavioral manual](docs/behavioral_suite_d.md) for collection and recovery.
-Use `plan --design multi-turn` for the three-turn follow-up.
-
-## Earlier single-turn study
-
-The [prompt specification](docs/experiment_prompts.md) documents the original
-single-turn designs. Keep their results separate from the multi-turn GCP
-benchmark. [Historical Ubuntu smoke test](docs/gcp_smoke_test_recap.md)
+[Suite A](docs/gcp_vm_experiment.md) · [Suite B](docs/gcp_defensive_suite_b.md) · [Suite C](docs/gcp_native_agent_experiment.md) · [Suite D](docs/behavioral_suite_d.md) · [Earlier planning](docs/session_benchmark.md) · [Original single-turn prompts](docs/experiment_prompts.md)

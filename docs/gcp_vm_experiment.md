@@ -1,5 +1,7 @@
 # ECE 117 GCP fresh-start manual
 
+> Supporting Suite A operator reference. The 48 measured rows and four separate calibrations have been replayed. For current results use [RESULTS.md](RESULTS.md). For comparative operations use [RUNBOOK.md](RUNBOOK.md).
+
 For the separate native authorized-task evaluation, use the
 [Suite C operator manual](gcp_native_agent_experiment.md).
 

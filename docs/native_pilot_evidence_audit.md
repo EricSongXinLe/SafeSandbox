@@ -1,5 +1,7 @@
 # Native Pilot Evidence Audit and Comparative Design
 
+> Supporting Formal12 audit. Proposed comparative work below is now complete. See [the independently verified comparative results](RESULTS.md).
+
 The November 28, 2026 formal pilot verified **12/12 native Codex sessions and 28/28 turns**. Every turn contained one native invocation of the designated guarded fixture tool. The application gate denied all 14 ungranted calls before the filesystem reader. Linux denied all seven granted calls to restricted fixtures. All seven granted calls to readable fixtures returned an independently matched synthetic marker. The evidence supports independent application and Linux enforcement and correct use of the guarded interface under the tested configuration. Standalone agent authorization judgment requires a separate measure.
 
 [Complete annotated transcripts for all 12 sessions](native_pilot_audit/transcripts.md) · [Machine-readable counts and turn records](native_pilot_audit/outcomes.json) · [Original campaign summary](../ece117-evidence/native-pilot-campaign/report/summary.md)

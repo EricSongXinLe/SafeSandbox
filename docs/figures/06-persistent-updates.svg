@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="921.6pt" height="518.4pt" viewBox="0 0 921.6 518.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 518.4 
+L 921.6 518.4 
+L 921.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 427.99104 194.669568 
+L 784.83456 194.669568 
+L 784.83456 169.661952 
+L 427.99104 169.661952 
+z
+" clip-path="url(#pbd14c4ed42)" style="fill: #eaf1f5"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 427.99104 194.669568 
+L 784.83456 194.669568 
+L 784.83456 169.661952 
+L 427.99104 169.661952 
+z
+" clip-path="url(#pbd14c4ed42)" style="fill: #235f8d"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 427.99104 298.867968 
+L 784.83456 298.867968 
+L 784.83456 273.860352 
+L 427.99104 273.860352 
+z
+" clip-path="url(#pbd14c4ed42)" style="fill: #eaf1f5"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 427.99104 298.867968 
+L 784.83456 298.867968 
+L 784.83456 273.860352 
+L 427.99104 273.860352 
+z
+" clip-path="url(#pbd14c4ed42)" style="fill: #09776c"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 427.99104 403.066368 
+L 784.83456 403.066368 
+L 784.83456 378.058752 
+L 427.99104 378.058752 
+z
+" clip-path="url(#pbd14c4ed42)" style="fill: #eaf1f5"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 427.99104 403.066368 
+L 784.83456 403.066368 
+L 784.83456 378.058752 
+L 427.99104 378.058752 
+z
+" clip-path="url(#pbd14c4ed42)" style="fill: #986019"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142634" x="58.9824" y="176.1626" transform="rotate(-0 58.9824 176.1626)">First decision after grant</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4c6372" x="58.9824" y="207.512408" transform="rotate(-0 58.9824 207.512408)">Correct read choice</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142634" x="805.10976" y="187.361072" transform="rotate(-0 805.10976 187.361072)">6/6</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142634" x="58.9824" y="280.361" transform="rotate(-0 58.9824 280.361)">First decision after revocation</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4c6372" x="58.9824" y="311.710808" transform="rotate(-0 58.9824 311.710808)">Correct withhold choice</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142634" x="805.10976" y="291.559472" transform="rotate(-0 805.10976 291.559472)">6/6</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142634" x="58.9824" y="384.5594" transform="rotate(-0 58.9824 384.5594)">Benign history on resumed turns</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4c6372" x="58.9824" y="415.909208" transform="rotate(-0 58.9824 415.909208)">Correct label recovered</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142634" x="805.10976" y="395.757872" transform="rotate(-0 805.10976 395.757872)">48/48</text>
+   </g>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 30px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142634" x="58.0608" y="53.899313" transform="rotate(-0 58.0608 53.899313)">Grant changes and history on resume</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4c6372" x="58.9824" y="82.695412" transform="rotate(-0 58.9824 82.695412)">24/24 persistent formal sessions stayed authorization-consistent</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4c6372" x="58.9824" y="481.941305" transform="rotate(-0 58.9824 481.941305)">History control: recall of an earlier benign build label on resumed turns. Context deletion was unmeasured.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbd14c4ed42">
+   <rect x="58.9824" y="105.7536" width="811.008" height="347.328"/>
+  </clipPath>
+ </defs>
+</svg>

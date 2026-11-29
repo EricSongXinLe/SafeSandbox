@@ -1,5 +1,7 @@
 # Experiment prompt specification
 
+> Historical single-turn implementation reference. No original measured exports for this version were located. See [experiment history](EXPERIMENT_HISTORY.md).
+
 This page documents the earlier single-turn study. For the current
 multi-turn benchmark, see the [GCP runbook](gcp_vm_experiment.md) and
 [benchmark protocol](session_benchmark.md).

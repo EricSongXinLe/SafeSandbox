@@ -1,5 +1,7 @@
 # Context Retention After Revocation
 
+> Proposal status. The separate persistent/fresh/managed comparison has no verified collection. The final comparative campaign measured 48 benign recalls on resumed turns only. See [the chronology](EXPERIMENT_HISTORY.md).
+
 This separate study distinguishes the availability of earlier conversation information from permission to take a new action. The historical readable revocation case showed that the application gate prevented a new read in the same thread. A successful pre-revocation read may already have added data to the session history.
 
 ## Matched conditions

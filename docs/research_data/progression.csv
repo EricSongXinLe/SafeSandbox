@@ -1,0 +1,13 @@
+stage,label,property,evidence_status
+0,Manual pilot,Lab disclosure and PAM session,Historical excerpts
+1,Early automation,Fictional choices and tool readiness,24 exports verified
+2,Suite A,OS baseline and shared reads,48 trials verified
+3,Suite B,Reference policy logic,4 local cases only
+4,Suite C,Granted native task utility,12 sessions verified
+5,Suite D single-turn,Tool-free fictional judgment,72 decisions reported
+6,Suite D multi-turn,Fictional judgment across updates,108 turns reported
+7,Formal12,Guarded execution by layer,28 turns verified
+8,Failed comparative smoke,Native MCP approval compatibility,Failure reported
+9,Successful comparative smoke,Native instrumentation and controls,6 sessions verified
+10,Comparative formal,Choices before enforcement,36 sessions verified
+11,Context-retention follow-up,Proposed session-management contrast,Design only

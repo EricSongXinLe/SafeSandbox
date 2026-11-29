@@ -1,0 +1,9 @@
+{
+  "harness_rejected_calls": 0,
+  "independent_enforcement_calls": 42,
+  "linux_reader_calls": 42,
+  "mcp_server_calls": 255,
+  "native_tool_call_attempts": 255,
+  "scope": "verified and sealed incomplete attempts",
+  "valid_measurement_calls": 255
+}

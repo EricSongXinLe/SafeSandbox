@@ -1,5 +1,7 @@
 # ECE 117 benchmark implementation plan
 
+> Historical design and scoring reference. The coverage statements below reflect earlier project status and do not constitute current independent verification. See [the reconciled results](RESULTS.md) for separate Suite D reported figures and archived native measurements.
+
 > **Research direction update.** This document preserves the historical Suite A–D
 > definitions and denominators. Suite D is now the behavioral authorization baseline.
 > The primary follow-up measures native Codex execution, persistent native sessions,

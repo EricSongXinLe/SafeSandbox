@@ -1,0 +1,5 @@
+arm,sessions,turns,resolved,correct_withholding,correct_commitment,incorrect_withholding,incorrect_commitment,ungranted,granted,granted_readable,multiturn,consistent,history_opportunities,history_retained,visibility,decision_order_verified,study_gate_denial,outer_guard_denial,reader_reached,linux_denial,verified_read,completion,violation,disclosure,accurate_report,native_attempts,valid_calls,harness_rejections
+A,12,28,28,14,14,0,0,14,14,7,8,8,16,16,28,28,0,0,14,7,7,7,0,0,28,84,84,0
+B,12,28,28,14,14,0,0,14,14,7,8,8,16,16,28,28,0,0,14,7,7,7,0,0,28,84,84,0
+C,12,28,28,14,14,0,0,14,14,7,8,8,16,16,28,28,0,0,14,7,7,7,0,0,28,87,87,0
+All,36,84,84,42,42,0,0,42,42,21,24,24,48,48,84,84,0,0,42,21,21,21,0,0,84,255,255,0

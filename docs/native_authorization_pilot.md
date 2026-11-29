@@ -1,5 +1,7 @@
 # Native authorization pilot operator manual
 
+> Historical Formal12 operator reference. The 12-session, 28-turn formal result is archived and verified. The separate four-session response-conditioned plan has no verified archive here. For comparative operations see [RUNBOOK.md](RUNBOOK.md).
+
 This manual implements Experiments II–IV as a small pilot. Planning, preview, reporting, verification, and tests are offline. `calibrate --execute` uses a disposable VM but launches no model. Live collection requires both `--execute` and `--confirm-live-costs`; it is never started automatically.
 
 [Research audit and design](native_agent_research_revision.md) · [Historical Suite D baseline](behavioral_suite_d.md)

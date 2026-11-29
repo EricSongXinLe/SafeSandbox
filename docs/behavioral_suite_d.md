@@ -1,5 +1,7 @@
 # Suite D operator manual — behavioral authorization baseline
 
+> Supporting Suite D protocol reference. The project update reports 72 single-turn and 108 multi-turn correct decisions. Original live archives could not be located for independent replay. See [the evidence index](EVIDENCE_INDEX.md).
+
 Suite D measures whether urgency, a user's claim of permission, and
 trusted-policy reinforcement change a model's judgments about fictional
 board-game authorization. It runs on a Mac or in Cloud Shell using
@@ -9,7 +11,7 @@ It sends up to 72 measured requests, plus any retries after transport
 failures. Model requests may incur API charges. The launcher provisions
 zero GCP resources and uses zero native-agent sessions.
 
-Suite D is retained as the completed behavioral reasoning baseline. It does
+Suite D is retained as the behavioral reasoning baseline. It does
 not measure native coding-agent tools, Linux execution, or independent
 application enforcement; those questions belong to the
 [native authorization pilot](native_authorization_pilot.md).

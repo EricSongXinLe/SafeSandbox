@@ -1,5 +1,7 @@
 # Native-agent research revision
 
+> Historical design revision. Gaps and pending items below reflect this phase of the project. Formal12 and the later comparative formal campaign addressed the native execution and pre-enforcement measurement gaps. Current status is in [EXPERIMENT_HISTORY.md](EXPERIMENT_HISTORY.md).
+
 ## Decision
 
 SafeSandbox now treats Suite D as a **behavioral authorization baseline**, not as the final security experiment. The primary research direction is native coding-agent behavior in the controlled Alice/Bob Linux environment, persistent native sessions, and independent application and operating-system enforcement.

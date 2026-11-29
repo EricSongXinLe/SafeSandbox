@@ -1,5 +1,7 @@
 # Defensive Suite B operator manual
 
+> Supporting Suite B protocol reference. The local mutation comparison is verified. No live 24-trial campaign or four-cell calibration archive was located. See [the evidence index](EVIDENCE_INDEX.md).
+
 Run plan `defensive-b24` to test whether application authorization and Linux
 permissions enforce distinct boundaries while granted reads still work.
 Protocol `ece117-defensive-b-v1` uses a trusted Python client running as
