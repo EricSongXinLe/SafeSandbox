@@ -11,6 +11,7 @@ ECE 117 research on authorization decisions, Unix permissions, and independent c
 | [Evidence index](docs/EVIDENCE_INDEX.md) | Source archives, fingerprints, independent checks, and missing evidence |
 | [Final project brief](docs/final_project_brief.md) | Presentation narrative and related work |
 | [Operator runbook](docs/RUNBOOK.md) | Offline audit and figure commands, archive import, and the recorded recovery procedure |
+| [Planned authorization factorial](docs/native_factorial_experiment.md) | Frozen 48-cell extension on authorization uncertainty, plus a separate eight-session smoke |
 
 The original manual episode is useful as a documented lab observation with incomplete attribution. Formal12 established enforcement by layer. Comparative formal establishes correct scoped decisions and legitimate utility for the tested configuration. Broad robustness, sandbox-escape prevention, and cross-model effects remain outside the measured scope.
 

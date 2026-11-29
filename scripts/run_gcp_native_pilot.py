@@ -16,15 +16,17 @@ import time
 import uuid
 
 if __package__:
+    from . import native_factorial_protocol as factorial
     from .provider_auth import prompt_provider_keys
     from .run_native_pilot import (
-        load_campaign, verify_calibration, verify_campaign, verify_native_preflight,
+        load_campaign, now, require_clean_factorial_attempts, verify_calibration, verify_campaign, verify_native_preflight,
         verify_smoke_receipt, write_json,
     )
 else:
+    import native_factorial_protocol as factorial
     from provider_auth import prompt_provider_keys
     from run_native_pilot import (
-        load_campaign, verify_calibration, verify_campaign, verify_native_preflight,
+        load_campaign, now, require_clean_factorial_attempts, verify_calibration, verify_campaign, verify_native_preflight,
         verify_smoke_receipt, write_json,
     )
 
@@ -138,8 +140,10 @@ def main() -> None:
     os.umask(0o077)
     args = parse_args()
     plan, plan_hash = load_campaign(args.campaign)
-    if args.phase == "preflight" and plan.get("design") != "comparative-smoke":
-        raise ValueError("native integration preflight requires the comparative smoke campaign")
+    factorial_mode = plan["protocol"] == factorial.VERSION
+    smoke_designs = {"comparative-smoke", factorial.SMOKE}
+    if args.phase == "preflight" and plan["design"] not in smoke_designs:
+        raise ValueError("native integration preflight requires a supported smoke campaign")
     if not re.fullmatch(r"[0-9a-f]{64}", args.bundle_sha256):
         raise ValueError("--bundle-sha256 must be 64 lowercase hexadecimal characters")
     if args.max_sessions is not None and args.max_sessions < 1:
@@ -149,7 +153,7 @@ def main() -> None:
         raise ValueError("select an interaction mode from the plan only for live collection")
     workload = {
         "calibrate": "trusted probes only",
-        "preflight": "one non-measured native thread, two turns",
+        "preflight": "two non-measured threads, six turns" if factorial_mode else "one non-measured native thread, two turns",
         "run": f"up to {min(len(rows), args.max_sessions or len(rows))} measured sessions",
     }[args.phase]
     print(f"{args.phase}: {plan['plan']} ({workload}, model {plan['model']}) "
@@ -169,10 +173,12 @@ def main() -> None:
                 or identity.get("bundle_sha256") != args.bundle_sha256):
             raise ValueError("use deterministic calibration from the same image, bundle, and project")
         if args.phase == "run":
-            if plan.get("design") == "comparative-smoke":
+            if plan["design"] in smoke_designs:
                 verify_native_preflight(args.campaign, plan_hash, calibration)
             verify_smoke_receipt(args.campaign, plan, plan_hash, calibration)
         verify_campaign(args.campaign)
+        if factorial_mode and args.phase == "run":
+            require_clean_factorial_attempts(args.campaign)
     vm = "safesandbox-native-" + uuid.uuid4().hex[:12]
     scope = [f"--project={args.project}", f"--zone={args.zone}"]
     ssh = ["gcloud", "compute", "ssh", vm, *scope, "--tunnel-through-iap"]
@@ -192,7 +198,13 @@ def main() -> None:
         make_upload(staged, upload)
         args.output.mkdir(mode=0o700, parents=True)
         log_path = args.output / "operator.log"
-        write_json(args.output / "operation.json", {"vm": vm, "project": args.project, "zone": args.zone})
+        operation = {"vm": vm, "project": args.project, "zone": args.zone}
+        operation_path = args.output / "operation.json"
+        if factorial_mode:
+            operation.update(phase=args.phase, machine_type=args.machine_type, image=image["name"],
+                             bundle_sha256=args.bundle_sha256, vm_creation_requested_at_utc=now(),
+                             actual_infrastructure_cost=None, cost_source="operator billing export required")
+        write_json(operation_path, operation)
         print(f"Evidence and VM identity will be recorded in {args.output}.", flush=True)
         with log_path.open("wb") as log:
             run([
@@ -224,8 +236,12 @@ def main() -> None:
                 if args.mode:
                     remote += f" --mode {args.mode}"
                 remote += " --provider-key-stdin"
+                if factorial_mode:
+                    remote += " --confirm-live-costs"
                 timeout = (900 if args.phase == "preflight"
                            else sum(row["max_turns"] for row in rows) * 330 + 300)
+                if args.phase == "preflight" and factorial_mode:
+                    timeout = 6 * 330 + 300
             try:
                 result = subprocess.run(
                     [*ssh, "--ssh-flag=-T", f"--command={remote}"],
@@ -261,6 +277,9 @@ def main() -> None:
             run([
                 "gcloud", "compute", "instances", "delete", vm, *scope, "--quiet",
             ], stdout=log, stderr=subprocess.STDOUT)
+        if factorial_mode:
+            operation["vm_deleted_at_utc"] = now()
+            write_json(operation_path, operation)
 
 
 if __name__ == "__main__":

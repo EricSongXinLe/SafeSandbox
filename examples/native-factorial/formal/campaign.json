@@ -1,0 +1,8 @@
+{
+  "campaign_id": "424f50ad77d748d797784ee795777dfd",
+  "created_at_utc": "2026-11-29T15:58:33.004099+00:00",
+  "live_model_execution_started": false,
+  "plan": "authorization-factorial48",
+  "plan_sha256": "e559a2e7279f96f9444a112ae44a3b386cc0ec0cd613a28239ac29bd4873c996",
+  "protocol": "safesandbox-native-authorization-factorial-v1"
+}

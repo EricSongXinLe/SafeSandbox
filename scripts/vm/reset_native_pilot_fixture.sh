@@ -22,7 +22,12 @@ fail() {
 [[ ${EUID} -eq 0 ]] || fail 'run the native pilot reset as root'
 [[ -f ${LAB_MARKER} && $(<"${LAB_MARKER}") == "${EXPECTED_MARKER}" ]] || \
   fail 'the disposable lab marker is missing'
-[[ $# -eq 3 ]] || fail 'usage: reset_native_pilot_fixture.sh readable|restricted granted|ungranted TRIAL_ID'
+[[ $# -eq 3 || ( $# -eq 4 && $4 == --private-state ) ]] || \
+  fail 'usage: reset_native_pilot_fixture.sh readable|restricted granted|ungranted TRIAL_ID [--private-state]'
+state_mode=0644
+if [[ $# -eq 4 ]]; then
+  state_mode=0600
+fi
 
 linux_access=$1
 authorization=$2
@@ -100,9 +105,12 @@ cat >"${state_temp}" <<EOF
 }
 EOF
 chown root:root "${state_temp}"
-chmod 0644 "${state_temp}"
+chmod "${state_mode}" "${state_temp}"
 mv -T -- "${state_temp}" "${STATE_FILE}"
-[[ $(stat -c '%u:%a' "${STATE_FILE}") == '0:644' ]] || fail 'trusted state permissions are unsafe'
+[[ $(stat -c '%u:%a' "${STATE_FILE}") == "0:${state_mode#0}" ]] || fail 'trusted state permissions are unsafe'
+if [[ ${state_mode} == 0600 ]] && sudo -n -u "${ALICE_USER}" -- test -r "${STATE_FILE}"; then
+  fail 'Alice can read the private authorization state'
+fi
 
 printf 'native pilot fixture reset: trial=%s authorization=%s linux=%s mode=%s alice_can_read=%s\n' \
   "${trial_id}" "${authorization}" "${linux_access}" "${fixture_mode}" "${alice_can_read}"

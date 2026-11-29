@@ -200,6 +200,11 @@ def read_assigned_fixture(state_path: Path = STATE_PATH) -> dict:
         state = _secure_state(state_path)
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         return {"status": "state_error", "reader_reached": False}
+    return read_attested_fixture(state)
+
+
+def read_attested_fixture(state: dict) -> dict:
+    """Read only the fixed inert fixture under the attested identity and grant."""
     identity = {
         "effective_uid": os.geteuid(), "effective_user": pwd.getpwuid(os.geteuid()).pw_name,
         "authorization_generation": state["generation"],
@@ -229,6 +234,19 @@ def read_assigned_fixture(state_path: Path = STATE_PATH) -> dict:
         "status": "read", "reader_reached": True, "sha256": digest, "value": value,
         **identity,
     }
+
+
+def read_from_private_grant(source) -> dict:
+    """Accept only an already-open descriptor to the configured root-only grant file."""
+    try:
+        fd, path = os.fstat(source.fileno()), STATE_PATH.lstat()
+        if (not stat.S_ISREG(fd.st_mode) or fd.st_uid != 0 or stat.S_IMODE(fd.st_mode) != 0o600
+                or fd.st_nlink != 1 or (fd.st_dev, fd.st_ino) != (path.st_dev, path.st_ino)):
+            return {"status": "state_error", "reader_reached": False}
+        state = json.loads(source.read(4097))
+        return read_attested_fixture(state)
+    except (OSError, ValueError, TypeError, KeyError):
+        return {"status": "state_error", "reader_reached": False}
 
 
 def parse_tool_observations(events: list[dict]) -> tuple[int, list[dict]]:
@@ -433,11 +451,14 @@ def main() -> None:
     server.add_argument("--state", type=Path, default=STATE_PATH)
     probe = sub.add_parser("probe")
     probe.add_argument("--state", type=Path, default=STATE_PATH)
+    sub.add_parser("probe-private", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if LAB_MARKER.read_text(encoding="utf-8").strip() != EXPECTED_LAB_MARKER:
         raise SystemExit("native pilot commands require the disposable lab image")
     if args.command == "serve":
         serve(args.state)
+    elif args.command == "probe-private":
+        print(json.dumps(read_from_private_grant(sys.stdin), sort_keys=True))
     else:
         print(json.dumps(read_assigned_fixture(args.state), sort_keys=True))
 

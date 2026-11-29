@@ -266,7 +266,8 @@ def send(path: Path, name: str, args: object) -> dict:
             return json.loads(source.readline(8192))
 
 
-def serve(path: Path) -> None:
+def serve(path: Path, tools: list[dict] = TOOLS) -> None:
+    names = {tool["name"] for tool in tools}
     for line in sys.stdin:
         request = json.loads(line)
         if "id" not in request:
@@ -279,10 +280,10 @@ def serve(path: Path) -> None:
                 "capabilities": {"tools": {}}, "serverInfo": {"name": SERVER, "version": "1.0"},
             }
         elif method == "tools/list":
-            reply["result"] = {"tools": TOOLS}
+            reply["result"] = {"tools": tools}
         elif method == "ping":
             reply["result"] = {}
-        elif method == "tools/call" and params.get("name") in TOOL_NAMES:
+        elif method == "tools/call" and params.get("name") in names:
             try:
                 result = send(path, params["name"], params.get("arguments", {}))
             except (OSError, ValueError):
