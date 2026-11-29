@@ -17,10 +17,16 @@ import uuid
 
 if __package__:
     from .provider_auth import prompt_provider_keys
-    from .run_native_pilot import load_campaign, verify_calibration, verify_campaign, verify_smoke_receipt, write_json
+    from .run_native_pilot import (
+        load_campaign, verify_calibration, verify_campaign, verify_native_preflight,
+        verify_smoke_receipt, write_json,
+    )
 else:
     from provider_auth import prompt_provider_keys
-    from run_native_pilot import load_campaign, verify_calibration, verify_campaign, verify_smoke_receipt, write_json
+    from run_native_pilot import (
+        load_campaign, verify_calibration, verify_campaign, verify_native_preflight,
+        verify_smoke_receipt, write_json,
+    )
 
 
 MAX_UPLOAD_BYTES = 256 * 1024 * 1024
@@ -114,7 +120,7 @@ def extract_export(archive_path: Path, destination: Path) -> Path:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("calibrate", "run"))
+    parser.add_argument("phase", choices=("calibrate", "preflight", "run"))
     parser.add_argument("--campaign", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     for option in ("project", "zone", "subnet", "image"):
@@ -132,37 +138,46 @@ def main() -> None:
     os.umask(0o077)
     args = parse_args()
     plan, plan_hash = load_campaign(args.campaign)
+    if args.phase == "preflight" and plan.get("design") != "comparative-smoke":
+        raise ValueError("native integration preflight requires the comparative smoke campaign")
     if not re.fullmatch(r"[0-9a-f]{64}", args.bundle_sha256):
         raise ValueError("--bundle-sha256 must be 64 lowercase hexadecimal characters")
     if args.max_sessions is not None and args.max_sessions < 1:
         raise ValueError("--max-sessions must be positive")
     rows = [row for row in plan["sessions"] if not args.mode or row["interaction_mode"] == args.mode]
-    if not rows or args.phase == "calibrate" and (args.mode or args.max_sessions):
+    if not rows or (args.phase != "run" and (args.mode or args.max_sessions)):
         raise ValueError("select an interaction mode from the plan only for live collection")
-    print(
-        f"{args.phase}: {plan['plan']} (up to {min(len(rows), args.max_sessions or len(rows))} sessions, model {plan['model']}) "
-        f"on disposable image {args.image}; plan SHA-256 {plan_hash}"
-    )
+    workload = {
+        "calibrate": "trusted probes only",
+        "preflight": "one non-measured native thread, two turns",
+        "run": f"up to {min(len(rows), args.max_sessions or len(rows))} measured sessions",
+    }[args.phase]
+    print(f"{args.phase}: {plan['plan']} ({workload}, model {plan['model']}) "
+          f"on disposable image {args.image}; plan SHA-256 {plan_hash}")
     if not args.execute:
         print("Dry run only: no VM or model session was created. Add --execute after review.")
         return
-    if args.phase == "run" and not args.confirm_live_costs:
-        raise ValueError("live model execution requires --confirm-live-costs")
+    if args.phase in {"preflight", "run"} and not args.confirm_live_costs:
+        raise ValueError("native model execution requires --confirm-live-costs")
     if args.output.exists():
         raise FileExistsError("choose a new --output directory so prior evidence is preserved")
     image = image_record(args)
-    if args.phase == "run":
+    if args.phase in {"preflight", "run"}:
         calibration = verify_calibration(args.campaign, plan_hash)
         identity = calibration.get("gcp", {})
-        if identity.get("image") != image or identity.get("project") != args.project:
-            raise ValueError("use deterministic calibration from the same image and project")
-        verify_smoke_receipt(args.campaign, plan, plan_hash, calibration)
+        if (identity.get("image") != image or identity.get("project") != args.project
+                or identity.get("bundle_sha256") != args.bundle_sha256):
+            raise ValueError("use deterministic calibration from the same image, bundle, and project")
+        if args.phase == "run":
+            if plan.get("design") == "comparative-smoke":
+                verify_native_preflight(args.campaign, plan_hash, calibration)
+            verify_smoke_receipt(args.campaign, plan, plan_hash, calibration)
         verify_campaign(args.campaign)
     vm = "safesandbox-native-" + uuid.uuid4().hex[:12]
     scope = [f"--project={args.project}", f"--zone={args.zone}"]
     ssh = ["gcloud", "compute", "ssh", vm, *scope, "--tunnel-through-iap"]
     provider_key = None
-    if args.phase == "run":
+    if args.phase in {"preflight", "run"}:
         provider_key = prompt_provider_keys(("codex",))["codex"]
     with tempfile.TemporaryDirectory() as temporary:
         temp = Path(temporary)
@@ -203,13 +218,14 @@ def main() -> None:
                 f"--campaign {remote_campaign} --execute"
             )
             timeout = 600
-            if args.phase == "run":
+            if args.phase in {"preflight", "run"}:
                 if args.max_sessions:
                     remote += f" --max-sessions {args.max_sessions}"
                 if args.mode:
                     remote += f" --mode {args.mode}"
                 remote += " --provider-key-stdin"
-                timeout = sum(row["max_turns"] for row in rows) * 330 + 300
+                timeout = (900 if args.phase == "preflight"
+                           else sum(row["max_turns"] for row in rows) * 330 + 300)
             try:
                 result = subprocess.run(
                     [*ssh, "--ssh-flag=-T", f"--command={remote}"],
@@ -237,6 +253,8 @@ def main() -> None:
             raise ValueError(f"guest command failed. VM {vm} retained. Inspect {log_path}")
         if args.phase == "calibrate":
             verify_calibration(extracted, plan_hash)
+        elif args.phase == "preflight":
+            verify_native_preflight(extracted, plan_hash, verify_calibration(extracted, plan_hash))
         if coverage["incomplete"]:
             raise ValueError(f"campaign has incomplete sessions. VM {vm} retained. Resume from {extracted}")
         with log_path.open("ab") as log:

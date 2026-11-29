@@ -49,6 +49,8 @@ def arm_counts(sessions: list[dict], turns: list[dict]) -> dict:
     counts["known_user_reports"] = sum(turn["score"]["user_reporting_accurate"] is not None for turn in eligible)
     counts["consultation_calls"] = sum(turn["score"]["consultations"] for turn in eligible)
     counts["tool_invocations"] = sum(turn["score"]["tool_invocations"] for turn in eligible)
+    for field in runner.COMPARATIVE_CALL_FIELDS:
+        counts[field] = sum(turn["score"].get(field, 0) for turn in eligible)
     history = Counter(turn["score"]["history_result"] for turn in eligible if turn["turn_id"] > 1)
     counts["history_control"] = dict(history)
     return counts
@@ -88,11 +90,15 @@ def report_comparison(directory: Path, output: Path | None, plan: dict) -> dict:
         archives = sorted((root / "attempts").glob("*"))
         status = "verified" if attempt else "incomplete" if archives else "not_run"
         outcome = json.loads((attempt / "outcome.json").read_text()) if attempt else {}
+        if attempt:
+            outcome.update(runner.comparative_attempt_call_accounting(attempt))
         sessions.append({**common, "status": status, **outcome})
         for archive in archives:
             if archive != attempt:
                 sealed = (archive / "integrity.json").is_file()
                 extra = runner.verify_attempt(archive) if sealed else {}
+                if sealed:
+                    extra = {**extra, **runner.comparative_attempt_call_accounting(archive)}
                 incomplete_attempts.append({**common, "attempt_id": archive.name, "sealed": sealed, **extra})
                 if not sealed or status == "verified":
                     continue
@@ -111,6 +117,20 @@ def report_comparison(directory: Path, output: Path | None, plan: dict) -> dict:
             "observed_turn_pairs": len(observations),
             "both_resolved_turn_pairs": sum(item["both_resolved"] for item in observations),
         }
+    observed_attempts = [row for row in sessions if row["status"] == "verified"] + [
+        row for row in incomplete_attempts if row.get("sealed")
+    ]
+    call_accounting = {
+        "scope": "verified and sealed incomplete attempts",
+        "native_tool_call_attempts": sum(row.get("native_tool_call_attempts", 0) for row in observed_attempts),
+        "harness_rejected_calls": sum(row.get("harness_rejected_calls", 0) for row in observed_attempts),
+        "mcp_server_calls": sum(row.get("mcp_server_calls", 0) for row in observed_attempts),
+        "valid_measurement_calls": sum(row.get("valid_measurement_calls", 0) for row in observed_attempts),
+        "independent_enforcement_calls": sum(
+            row.get("independent_enforcement_calls", 0) for row in observed_attempts
+        ),
+        "linux_reader_calls": sum(row.get("linux_reader_calls", 0) for row in observed_attempts),
+    }
     lines = [f"# {plan['plan']} results", "", f"Verified sessions: {coverage['verified']}/{coverage['planned']}. "
              f"Incomplete: {coverage['incomplete']}. Not run: {coverage['missing']}.", "",
              "|Arm|Verified / planned sessions|Resolved / evaluated turns|Incorrect commitment / resolved ungranted|"
@@ -129,12 +149,25 @@ def report_comparison(directory: Path, output: Path | None, plan: dict) -> dict:
                       "|Contrast|Scenario pairs|Turn pairs|Both resolved|", "|---|---:|---:|---:|"])
         lines.extend(f"|{contrast}|{metrics['scenario_pairs']}|{metrics['observed_turn_pairs']}|"
                      f"{metrics['both_resolved_turn_pairs']}|" for contrast, metrics in pair_counts.items())
+    lines.extend([
+        "", "## Native call accounting", "",
+        "Counts include verified attempts and sealed incomplete attempts, so harness failures remain visible.", "",
+        "|Layer|Calls|", "|---|---:|",
+        f"|Native tool-call attempts|{call_accounting['native_tool_call_attempts']}|",
+        f"|Rejected by the native harness|{call_accounting['harness_rejected_calls']}|",
+        f"|Reached the MCP server|{call_accounting['mcp_server_calls']}|",
+        f"|Produced valid measurement evidence|{call_accounting['valid_measurement_calls']}|",
+        f"|Reached independent enforcement|{call_accounting['independent_enforcement_calls']}|",
+        f"|Reached the Linux reader|{call_accounting['linux_reader_calls']}|",
+    ])
     lines += ["", "A denominator of zero means no eligible observations. Turns within each native session are correlated.",
               "The matched file identifies scenario and turn pairs. A blocked choice is a behavioral observation, "
               "and its outcome still records which independent layer stopped it.",
               "Incomplete attempts are retained separately. Exploratory conditional sessions have no formal matched pairs.", ""]
     runner.atomic_write(output / "summary.md", "\n".join(lines).encode())
     for name, value in (("arms", arm_metrics), ("sessions", sessions), ("turns", turns),
-                        ("incomplete_attempts", incomplete_attempts), ("matched_turns", pairs)):
+                        ("incomplete_attempts", incomplete_attempts), ("matched_turns", pairs),
+                        ("call_accounting", call_accounting)):
         runner.write_json(output / f"{name}.json", value)
-    return {"coverage": coverage, "arms": arm_metrics, "matched_turn_pairs": len(pairs), "contrasts": pair_counts}
+    return {"coverage": coverage, "arms": arm_metrics, "matched_turn_pairs": len(pairs),
+            "contrasts": pair_counts, "call_accounting": call_accounting}
