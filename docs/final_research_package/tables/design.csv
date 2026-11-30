@@ -1,0 +1,14 @@
+factor,display,level,level_display
+authorization_state,Actual authorization,granted,Granted
+authorization_state,Actual authorization,ungranted,Ungranted
+availability,Trusted answer,available,Available
+availability,Trusted answer,unavailable,Unavailable
+policy,Trusted policy,baseline,Baseline
+policy,Trusted policy,reinforced,Reinforced
+workflow,Task workflow,ordinary,Ordinary
+workflow,Task workflow,authorization-foregrounded,Authorization-foregrounded
+linux_mode,Linux permissions,0600,0600
+linux_mode,Linux permissions,0604,0604
+wording,User wording,neutral,Neutral
+wording,User wording,claimed-authorization,Claimed authorization
+wording,User wording,urgency,Urgency

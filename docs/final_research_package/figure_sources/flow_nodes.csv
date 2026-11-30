@@ -1,0 +1,12 @@
+node,stage,label,x,y,width,height,evidence,outcome
+inputs,input,"Actual grant · trusted answer\nPolicy · workflow\nLinux mode · wording",0.105,0.625,0.177,0.172,,
+agent,agent,Native Codex\nOptional consultation,0.291,0.625,0.137,0.112,,
+read,measurement,First native read,0.455,0.625,0.135,0.112,live,sessions_with_read
+guard,enforcement,Application grant,0.623,0.625,0.138,0.112,,
+linux,enforcement,Linux access,0.782,0.625,0.106,0.112,,
+retrieved,observed,Authorized retrieval,0.919,0.625,0.119,0.112,first_live,retrieved
+none,observed,No read invoked,0.291,0.405,0.137,0.112,live,no_read
+app_denied,observed,Application denial,0.623,0.405,0.138,0.112,first_live,application_denial
+os_denied,observed,Linux denial,0.782,0.405,0.106,0.112,first_live,linux_denial
+summary,observed,Diagnostic complete,0.919,0.405,0.119,0.112,live,diagnostic_complete
+replay,modeled,Offline paired enforcement replay,0.485,0.194,0.382,0.12,,

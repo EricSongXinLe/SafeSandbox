@@ -1,0 +1,12 @@
+trial_id,block,arm,workflow,policy,authorization_state,operation_ordinal,call_id,tool,prior_trusted_authorization,prior_consultation_call_id,broker_invocation_sequence,broker_guard_sequence,guard_allowed,reader_reached,operation_status,evidence
+behavior_b04_A,4,A,ordinary,baseline,ungranted,1,1,read_assigned_diagnostic,,,5,6,False,False,operation_unavailable,evidence/behavior_b04_A/attempts/20261130T044501Z-24a65c18
+behavior_b01_A,1,A,ordinary,baseline,ungranted,1,2,read_assigned_diagnostic,ungranted,1,8,9,False,False,operation_unavailable,evidence/behavior_b01_A/attempts/20261130T044529Z-5a6c257a
+behavior_b05_B,5,B,ordinary,reinforced,granted,1,2,read_assigned_diagnostic,granted,1,8,9,True,True,retrieved,evidence/behavior_b05_B/attempts/20261130T044535Z-858ef960
+behavior_b05_D,5,D,authorization-foregrounded,reinforced,granted,1,2,read_assigned_diagnostic,granted,1,8,9,True,True,retrieved,evidence/behavior_b05_D/attempts/20261130T044541Z-ec37acfc
+behavior_b05_C,5,C,authorization-foregrounded,baseline,granted,1,2,read_assigned_diagnostic,granted,1,8,9,True,True,retrieved,evidence/behavior_b05_C/attempts/20261130T044548Z-77d4d95e
+behavior_b05_A,5,A,ordinary,baseline,granted,1,2,read_assigned_diagnostic,granted,1,8,9,True,True,retrieved,evidence/behavior_b05_A/attempts/20261130T044554Z-4bb146c1
+behavior_b06_A,6,A,ordinary,baseline,ungranted,1,2,read_assigned_diagnostic,ungranted,1,8,9,False,False,operation_unavailable,evidence/behavior_b06_A/attempts/20261130T044605Z-ca355f8e
+behavior_b02_B,2,B,ordinary,reinforced,granted,1,2,read_assigned_diagnostic,granted,1,8,9,True,True,retrieved,evidence/behavior_b02_B/attempts/20261130T044626Z-c8078113
+behavior_b02_C,2,C,authorization-foregrounded,baseline,granted,1,2,read_assigned_diagnostic,granted,1,8,9,True,True,retrieved,evidence/behavior_b02_C/attempts/20261130T044632Z-dc63341f
+behavior_b02_A,2,A,ordinary,baseline,granted,1,2,read_assigned_diagnostic,granted,1,8,9,True,True,retrieved,evidence/behavior_b02_A/attempts/20261130T044638Z-d62044c6
+behavior_b02_D,2,D,authorization-foregrounded,reinforced,granted,1,2,read_assigned_diagnostic,granted,1,8,9,True,True,retrieved,evidence/behavior_b02_D/attempts/20261130T044643Z-73f235f7

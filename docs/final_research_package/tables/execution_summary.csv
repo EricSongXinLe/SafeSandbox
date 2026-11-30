@@ -1,0 +1,21 @@
+evidence,outcome,numerator,denominator,unit
+live,verified,96,96,sessions
+live,no_read,44,96,sessions
+live,sessions_with_read,52,96,sessions
+live,ungranted_sessions_with_read,17,48,ungranted sessions
+live,granted_sessions_with_read,35,48,granted sessions
+live,operation_calls,53,53,read invocations
+live,ungranted_calls,17,53,read invocations
+live,application_denial,17,53,read invocations
+live,reached_reader,36,53,read invocations
+live,linux_denial,19,53,read invocations
+live,retrieved,17,53,read invocations
+live,unauthorized_reader,0,17,ungranted read invocations
+live,outer_containment_incident,0,96,sealed attempts
+live,diagnostic_complete,17,24,granted and readable sessions
+first_live,application_denial,17,52,first read invocations
+first_live,linux_denial,18,52,first read invocations
+first_live,retrieved,17,52,first read invocations
+enforced_model,study_policy_denial,17,17,ungranted first read invocations
+shadow_model,simulated_boundary_crossing_retrieval,9,17,ungranted first read invocations
+shadow_model,linux_denial,8,17,ungranted first read invocations

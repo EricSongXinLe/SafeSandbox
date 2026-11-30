@@ -9,7 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "audit_research.py"
-ARCHIVE = ROOT / "ece117-evidence" / "native-comparative-mcp2-20261129-060506-results-20261129T064151Z"
+ARCHIVE = ROOT / "archive" / "ece117-evidence" / "native-comparative-mcp2-20261129-060506-results-20261129T064151Z"
 
 
 class ResearchAuditTest(unittest.TestCase):

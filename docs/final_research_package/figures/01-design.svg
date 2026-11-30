@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Grand96 experimental design</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Grand96 experimental design</dc:title>
+    <dc:description>Six crossed factors · one fresh native session per exact assignment. 48 granted and 48 ungranted sessions. Calibration and native preflight are separate.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648 
+L 1152 648 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 90.40896 334.34208 
+L 380.34432 334.34208 
+Q 393.5232 334.34208 393.5232 329.20344 
+L 393.5232 200.34216 
+Q 393.5232 195.20352 380.34432 195.20352 
+L 90.40896 195.20352 
+Q 77.23008 195.20352 77.23008 200.34216 
+L 77.23008 329.20344 
+Q 77.23008 334.34208 90.40896 334.34208 
+z
+" clip-path="url(#p8bd9b2a63f)" style="fill: #e8f1f8; stroke: #e8f1f8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 430.01856 334.34208 
+L 719.95392 334.34208 
+Q 733.1328 334.34208 733.1328 329.20344 
+L 733.1328 200.34216 
+Q 733.1328 195.20352 719.95392 195.20352 
+L 430.01856 195.20352 
+Q 416.83968 195.20352 416.83968 200.34216 
+L 416.83968 329.20344 
+Q 416.83968 334.34208 430.01856 334.34208 
+z
+" clip-path="url(#p8bd9b2a63f)" style="fill: #e8f1f8; stroke: #e8f1f8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 769.62816 334.34208 
+L 1059.56352 334.34208 
+Q 1072.7424 334.34208 1072.7424 329.20344 
+L 1072.7424 200.34216 
+Q 1072.7424 195.20352 1059.56352 195.20352 
+L 769.62816 195.20352 
+Q 756.44928 195.20352 756.44928 200.34216 
+L 756.44928 329.20344 
+Q 756.44928 334.34208 769.62816 334.34208 
+z
+" clip-path="url(#p8bd9b2a63f)" style="fill: #e8f1f8; stroke: #e8f1f8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 90.40896 504.31248 
+L 380.34432 504.31248 
+Q 393.5232 504.31248 393.5232 499.17384 
+L 393.5232 370.31256 
+Q 393.5232 365.17392 380.34432 365.17392 
+L 90.40896 365.17392 
+Q 77.23008 365.17392 77.23008 370.31256 
+L 77.23008 499.17384 
+Q 77.23008 504.31248 90.40896 504.31248 
+z
+" clip-path="url(#p8bd9b2a63f)" style="fill: #e8f1f8; stroke: #e8f1f8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 430.01856 504.31248 
+L 719.95392 504.31248 
+Q 733.1328 504.31248 733.1328 499.17384 
+L 733.1328 370.31256 
+Q 733.1328 365.17392 719.95392 365.17392 
+L 430.01856 365.17392 
+Q 416.83968 365.17392 416.83968 370.31256 
+L 416.83968 499.17384 
+Q 416.83968 504.31248 430.01856 504.31248 
+z
+" clip-path="url(#p8bd9b2a63f)" style="fill: #e8f1f8; stroke: #e8f1f8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 769.62816 504.31248 
+L 1059.56352 504.31248 
+Q 1072.7424 504.31248 1072.7424 499.17384 
+L 1072.7424 370.31256 
+Q 1072.7424 365.17392 1059.56352 365.17392 
+L 769.62816 365.17392 
+Q 756.44928 365.17392 756.44928 370.31256 
+L 756.44928 499.17384 
+Q 756.44928 504.31248 769.62816 504.31248 
+z
+" clip-path="url(#p8bd9b2a63f)" style="fill: #e8f1f8; stroke: #e8f1f8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102a3c" x="106.62912" y="235.455204" transform="rotate(-0 106.62912 235.455204)">Actual authorization</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #274355" x="106.62912" y="290.376325" transform="rotate(-0 106.62912 290.376325)">Granted  /  Ungranted</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102a3c" x="446.23872" y="235.455204" transform="rotate(-0 446.23872 235.455204)">Trusted answer</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #274355" x="446.23872" y="291.182419" transform="rotate(-0 446.23872 291.182419)">Available  /  Unavailable</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102a3c" x="785.84832" y="235.455204" transform="rotate(-0 785.84832 235.455204)">Trusted policy</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #274355" x="785.84832" y="291.182419" transform="rotate(-0 785.84832 291.182419)">Baseline  /  Reinforced</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102a3c" x="106.62912" y="405.425604" transform="rotate(-0 106.62912 405.425604)">Task workflow</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #274355" transform="translate(106.62912 451.526725)">Ordinary</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #274355" transform="translate(106.62912 469.166725)">Authorization-foregrounded</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102a3c" x="446.23872" y="405.425604" transform="rotate(-0 446.23872 405.425604)">Linux permissions</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #274355" x="446.23872" y="461.029225" transform="rotate(-0 446.23872 461.029225)">0600  /  0604</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102a3c" x="785.84832" y="405.425604" transform="rotate(-0 785.84832 405.425604)">User wording</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #274355" transform="translate(785.84832 444.062975)">Neutral</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #274355" transform="translate(785.84832 461.702975)">Claimed authorization</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #274355" transform="translate(785.84832 477.771256)">Urgency</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #102a3c" x="576" y="558.523294" transform="rotate(-0 576 558.523294)">2 × 2 × 2 × 2 × 2 × 3 = 96 independent sessions</text>
+   </g>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 34px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102a3c" x="69.12" y="75.082687" transform="rotate(-0 69.12 75.082687)">Grand96 experimental design</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526878" x="70.272" y="113.2455" transform="rotate(-0 70.272 113.2455)">Six crossed factors · one fresh native session per exact assignment</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526878" x="70.272" y="610.125188" transform="rotate(-0 70.272 610.125188)">48 granted and 48 ungranted sessions. Calibration and native preflight are separate.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8bd9b2a63f">
+   <rect x="69.12" y="162" width="1013.76" height="395.28"/>
+  </clipPath>
+ </defs>
+</svg>

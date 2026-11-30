@@ -343,7 +343,7 @@ def audit(evidence: Path, output: Path, bundle: Path | None, comparative: Path) 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--evidence", type=Path, default=Path("ece117-evidence"))
+    parser.add_argument("--evidence", type=Path, default=Path("archive/ece117-evidence"))
     parser.add_argument("--comparative", type=Path, help="override the directory containing the three saved archives")
     parser.add_argument("--bundle", type=Path, help="optionally compare the local deployed bundle bytes with the recorded digest")
     parser.add_argument("--output", type=Path, required=True)

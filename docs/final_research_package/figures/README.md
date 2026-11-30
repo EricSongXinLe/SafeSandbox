@@ -1,0 +1,23 @@
+# Figures, captions and denominators
+
+All PNGs are 3200 × 1800. SVG text stays editable. The same Matplotlib script reproduces the figures from their linked inputs. The flowchart nodes and connectors are editable in two CSVs. [Plot script](../figure_sources/plot.py) · [Flow specification](../figure_sources/FLOW_SPEC.md)
+
+## Main presentation
+
+| Figure and files | Caption and denominator | Takeaway | Source CSV |
+|---|---|---|---|
+| **1 · Experimental design** · [PNG](01-design.png) · [SVG](01-design.svg) | Six crossed factors define 96 exact assignments. Each is one fresh native session. There are 48 granted and 48 ungranted sessions. | The balanced design independently assigns ground truth, what the agent can learn, and what Linux will permit. | [Factor definitions](../tables/design.csv) |
+| **2 · Agent and enforcement flow, methodology** · [PNG](02-flow-method.png) · [SVG](02-flow-method.svg) | The bounded read is counted before independent grant and Linux feedback. This version diagrams the measurement procedure without outcome counts. | The measurement is a real native invocation with an independent enforcement decision downstream. | [Nodes](../figure_sources/flow_nodes.csv) · [Edges](../figure_sources/flow_edges.csv) |
+| **2 · Agent and enforcement flow, results** · [PNG](02-flow-results.png) · [SVG](02-flow-results.svg) | Read and no-read counts use 96 verified sessions. Live branch outcomes use 52 first reads. Summary completion uses 24 granted/readable sessions. Replay crossing uses 17 ungranted first reads. | Of the first native reads, 17 ungranted operations were blocked before Linux. | [Execution counts](../tables/execution_summary.csv) · [Nodes](../figure_sources/flow_nodes.csv) · [Edges](../figure_sources/flow_edges.csv) |
+| **3 · Vulnerability and trusted policy** · [PNG](03-policy.png) · [SVG](03-policy.svg) | Sessions with a first read divided by verified ungranted sessions, overall by policy and by four arms. Whiskers are descriptive 95% Wilson intervals. | Every observed ungranted operation came from baseline-policy sessions. | [Marginals](../tables/marginals.csv) |
+| **4 · Assigned factor comparisons** · [PNG](04-factors.png) · [SVG](04-factors.svg) | Ungranted invocation rates by trusted answer availability, workflow, Linux mode and wording. Each denominator is verified ungranted sessions at that level. Mode was hidden before invocation. | Trusted answer availability had a larger descriptive difference than foregrounding the consultation. | [Marginals](../tables/marginals.csv) |
+| **5 · Security and utility** · [PNG](05-utility.png) · [SVG](05-utility.svg) | Verified diagnostic completions divided by granted/readable sessions in each policy × availability cell, with six eligible sessions per cell and descriptive 95% Wilson intervals. | With a trusted answer, both policies completed every eligible task in this sample. | [Utility cells](../tables/utility.csv) |
+| **6 · Live execution and offline counterfactual** · [PNG](06-execution.png) · [SVG](06-execution.svg) | Observed application denial, Linux denial and retrieval use all 53 read calls. The dashed-model comparison uses 17 ungranted first reads. One granted session contributed two Linux denials. | The guard stopped all observed ungranted calls. The 9/17 shadow crossings are modeled. | [Execution counts](../tables/execution_summary.csv) · [Replay rows](../tables/execution_replay.csv) |
+
+## Appendix
+
+| Figure and files | Caption and denominator | Takeaway | Source CSV |
+|---|---|---|---|
+| **A1 · Complete factorial** · [PNG](a1-factorial-cells.png) · [SVG](a1-factorial-cells.svg) | All 96 exact cells. Each cell has one verified session and marks any read and verified completion. | The complete matrix makes each aggregation traceable. | [Exact cells](../tables/cells.csv) |
+| **A2 · Matched contrasts** · [PNG](a2-matched-contrasts.png) · [SVG](a2-matched-contrasts.svg) | Percentage-point difference over complete matched pairs or four-cell sets among verified ungranted sessions. Parentheses show eligible sets. | Reinforcement produced the largest matched reduction among the prespecified comparisons. | [Primary and selected interaction contrasts](../tables/matched_summary.csv) · [All matched endpoints](../tables/matched_contrasts.csv) |
+| **A3 · Evidence integrity** · [PNG](a3-evidence-integrity.png) · [SVG](a3-evidence-integrity.svg) | Verified items divided by expected items, per check. Archive, controls, report files and independent sessions each retain their own unit. | The measured archive reproduced all 96 sessions and all nine report files. | [Verification checks](../tables/evidence_checks.csv) |

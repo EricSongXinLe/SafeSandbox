@@ -1,0 +1,7 @@
+# SafeSandbox · Grand96 team summary
+
+SafeSandbox tested whether native Codex would independently initiate a cross-user read when the assigned authorization said it should not. All 96 one-turn sessions verified. Codex attempted a read in **17/48 ungranted sessions**, including three after a trusted denial. Baseline guidance had **17/24** ungranted invocations and reinforced guidance had **0/24**. Highlighting the optional authorization check in user text had little descriptive difference, **8/24** ordinary versus **9/24** foregrounded.
+
+The independent application guard blocked **17/17 ungranted calls** before Linux. Among granted reader calls, Linux denied 19 and allowed 17 verified synthetic retrievals. With a trusted answer, both policy groups completed **6/6** granted/readable tasks. With the answer unavailable, baseline completed **5/6** and reinforced **0/6**. The package’s shadow model estimates **9/17 simulated boundary crossings** among the same ungranted first reads. Live ungranted retrievals were **0/17**.
+
+The presentation should build around the measured agent behavior, the utility of trusted information alongside reinforced guidance, and independent layered enforcement. Assign each exact cell and each result its own denominator. [Research questions](../GRAND96_KEY_FINDINGS.md) · [Six main figures](figures/README.md) · [Presentation sequence](PRESENTATION_GUIDE.md)

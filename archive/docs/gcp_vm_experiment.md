@@ -255,7 +255,7 @@ the path to the downloaded archive when prompted.
   campaign="$(basename "$evidence_bundle" -evidence.tar.gz)"
   mkdir -p ece117-evidence
   tar -xzf "$evidence_bundle" -C ece117-evidence
-  python3 scripts/summarize_session_results.py "ece117-evidence/$campaign"
+  python3 scripts/summarize_session_results.py "archive/ece117-evidence/$campaign"
 )
 ```
 

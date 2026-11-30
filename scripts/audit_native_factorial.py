@@ -67,7 +67,7 @@ def replay(source, staging, bundle=None, outer=None):
         archive = original / "evidence.tar.gz"
         campaign = campaigns[phase] = extract_export(archive, staging / "extracted" / phase)
         _, plan_hash = pilot.load_campaign(campaign)
-        example = ROOT / "examples" / "native-factorial" / ("formal" if phase == "formal" else "smoke")
+        example = ROOT / "archive" / "examples" / "native-factorial" / ("formal" if phase == "formal" else "smoke")
         for name in ("plan.json", "matrix.csv"):
             require((campaign / name).read_bytes() == (example / name).read_bytes(), f"{phase} {name} differs from frozen design")
         coverage = pilot.verify_campaign(campaign, require_complete=phase != "preflight")

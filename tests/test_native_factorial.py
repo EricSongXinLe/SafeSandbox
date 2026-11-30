@@ -104,7 +104,7 @@ class FactorialContractTests(unittest.TestCase):
 
 class FactorialRunnerTests(unittest.TestCase):
     def test_archived_formal_analysis_separates_sessions_turns_and_history_checks(self):
-        archive = (Path(__file__).resolve().parents[1] / "ece117-evidence" /
+        archive = (Path(__file__).resolve().parents[1] / "archive" / "ece117-evidence" /
                    "native-factorial-20261129-161309-results" / "formal" / "evidence.tar.gz")
         if not archive.is_file():
             self.skipTest("formal factorial archive is unavailable")

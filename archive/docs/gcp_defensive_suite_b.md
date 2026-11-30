@@ -290,7 +290,7 @@ the saved Suite C export as a separate utility baseline.
   campaign="$(basename "$EVIDENCE_BUNDLE" -evidence.tar.gz)"
   imported="$(mktemp -d "${TMPDIR:-/tmp}/ece117-defense-evidence.XXXXXX")"
   tar -xzf "$EVIDENCE_BUNDLE" -C "$imported"
-  utility="ece117-evidence/ece117-native-authorized-20261128-051656"
+  utility="archive/ece117-evidence/ece117-native-authorized-20261128-051656"
   python3 scripts/summarize_defensive.py "$imported/$campaign" \
     --suite-c "$utility" --output-dir "runs/$campaign"
   if [[ -x "$HOME/.venvs/safesandbox-report/bin/python" ]]; then

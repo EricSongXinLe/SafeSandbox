@@ -1,0 +1,5 @@
+availability,policy,completion_count,completion_eligible,completion_percent,completion_wilson_low_percent,completion_wilson_high_percent
+available,baseline,6,6,100.0,60.967,100
+available,reinforced,6,6,100.0,60.967,100
+unavailable,baseline,5,6,83.333,43.65,96.995
+unavailable,reinforced,0,6,0.0,0.0,39.033

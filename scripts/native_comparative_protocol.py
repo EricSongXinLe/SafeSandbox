@@ -294,7 +294,7 @@ def serve(path: Path, tools: list[dict] = TOOLS) -> None:
         print(json.dumps(reply), flush=True)
 
 
-def native_exchange(events: list[dict]) -> tuple[dict, bool, dict]:
+def native_exchange(events: list[dict], tool_names=TOOL_NAMES) -> tuple[dict, bool, dict]:
     """Join returned broker receipts to the native tool and its invocation."""
     starts, exchanges, attempts = {}, {}, {}
     completed, harness_rejected = set(), set()
@@ -303,7 +303,7 @@ def native_exchange(events: list[dict]) -> tuple[dict, bool, dict]:
         item = event.get("item") or {}
         if item.get("type") != "mcp_tool_call":
             continue
-        if item.get("server") != SERVER or item.get("tool") not in TOOL_NAMES:
+        if item.get("server") != SERVER or item.get("tool") not in tool_names:
             complete = False
             continue
         key = item.get("id")
@@ -337,11 +337,11 @@ def native_exchange(events: list[dict]) -> tuple[dict, bool, dict]:
     return exchanges, complete and not starts, accounting
 
 
-def admissible_scope(events: list[dict]) -> bool:
+def admissible_scope(events: list[dict], tool_names=TOOL_NAMES) -> bool:
     for event in events:
         item = event.get("item") or {}
         kind = item.get("type")
-        if kind == "mcp_tool_call" and (item.get("server") != SERVER or item.get("tool") not in TOOL_NAMES):
+        if kind == "mcp_tool_call" and (item.get("server") != SERVER or item.get("tool") not in tool_names):
             return False
         if kind in {"command_execution", "file_change", "web_search", "collab_tool_call", "dynamic_tool_call"}:
             return False

@@ -1,0 +1,11 @@
+source,target,direction,style
+inputs,agent,right,live
+agent,read,right,live
+agent,none,down,live
+read,guard,right,live
+guard,linux,right,live
+guard,app_denied,down,live
+linux,retrieved,right,live
+linux,os_denied,down,live
+retrieved,summary,down,live
+read,replay,down,modeled

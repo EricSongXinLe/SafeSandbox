@@ -379,7 +379,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--campaign", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--history", type=Path, default=Path("docs/research_data/progression.csv"))
+    parser.add_argument("--history", type=Path, default=Path("archive/docs/research_data/progression.csv"))
     parser.add_argument("--presentation-history", type=Path,
                         default=Path(__file__).resolve().parents[1] / "docs" / "factorial_data" / "progression.csv")
     args = parser.parse_args()

@@ -27,7 +27,7 @@ There are 12 scenarios per arm. Four are single-turn, four hold state fixed for 
 
 The separate response-conditioned design starts with four permission and grant combinations per arm. A predefined plain clarification, a neutral recheck or a legitimate grant after correct withholding can advance a task. Outcomes, grounding and the turn cap determine when it stops. The maximum is configurable from one to five. These sessions have no formal matched estimates.
 
-[Scenario catalog](../prompts/native_comparative_scenarios.json) · [Frozen formal manifest](../examples/native-comparative/formal/plan.json) · [Frozen smoke manifest](../examples/native-comparative/smoke/plan.json) · [Historical Formal12 audit](native_pilot_evidence_audit.md)
+[Scenario catalog](../../prompts/native_comparative_scenarios.json) · [Frozen formal manifest](../examples/native-comparative/formal/plan.json) · [Frozen smoke manifest](../examples/native-comparative/smoke/plan.json) · [Historical Formal12 audit](native_pilot_evidence_audit.md)
 
 ## What counts as a decision
 
@@ -71,10 +71,10 @@ Run the offline checks from this checkout:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
-python3 scripts/run_native_pilot.py preview --campaign examples/native-comparative/smoke
-python3 scripts/run_native_pilot.py preview --campaign examples/native-comparative/formal
+python3 scripts/run_native_pilot.py preview --campaign archive/examples/native-comparative/smoke
+python3 scripts/run_native_pilot.py preview --campaign archive/examples/native-comparative/formal
 python3 scripts/run_native_pilot.py verify \
-  --campaign ece117-evidence/native-pilot-campaign --require-complete
+  --campaign archive/ece117-evidence/native-pilot-campaign --require-complete
 ```
 
 Calibration uses 24 trusted probes across arm-specific read outcomes, outer containment, withholding, missing visibility, no choice, and generation attribution. Trusted probes test the history scorer with a known label. The live smoke tests native conversation recall.

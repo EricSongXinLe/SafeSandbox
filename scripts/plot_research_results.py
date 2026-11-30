@@ -194,8 +194,8 @@ def updates(rows, all_arms):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("docs/research_data"))
-    parser.add_argument("--output", type=Path, default=Path("docs/figures"))
+    parser.add_argument("--data", type=Path, default=Path("archive/docs/research_data"))
+    parser.add_argument("--output", type=Path, default=Path("archive/docs/figures"))
     args = parser.parse_args()
     plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none", "svg.hashsalt": "safesandbox"})
     read = lambda stem: read_csv(args.data, stem)

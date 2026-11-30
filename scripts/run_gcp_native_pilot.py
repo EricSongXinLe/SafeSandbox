@@ -16,17 +16,19 @@ import time
 import uuid
 
 if __package__:
+    from . import native_behavioral_protocol as behavioral
     from . import native_factorial_protocol as factorial
     from .provider_auth import prompt_provider_keys
     from .run_native_pilot import (
-        load_campaign, now, require_clean_factorial_attempts, verify_calibration, verify_campaign, verify_native_preflight,
+        behavioral_pending, load_campaign, now, require_clean_factorial_attempts, verify_calibration, verify_campaign, verify_native_preflight,
         verify_smoke_receipt, write_json,
     )
 else:
+    import native_behavioral_protocol as behavioral
     import native_factorial_protocol as factorial
     from provider_auth import prompt_provider_keys
     from run_native_pilot import (
-        load_campaign, now, require_clean_factorial_attempts, verify_calibration, verify_campaign, verify_native_preflight,
+        behavioral_pending, load_campaign, now, require_clean_factorial_attempts, verify_calibration, verify_campaign, verify_native_preflight,
         verify_smoke_receipt, write_json,
     )
 
@@ -141,20 +143,25 @@ def main() -> None:
     args = parse_args()
     plan, plan_hash = load_campaign(args.campaign)
     factorial_mode = plan["protocol"] == factorial.VERSION
+    behavioral_mode = plan["protocol"] in behavioral.VERSIONS
     smoke_designs = {"comparative-smoke", factorial.SMOKE}
-    if args.phase == "preflight" and plan["design"] not in smoke_designs:
+    if args.phase == "preflight" and plan["design"] not in smoke_designs and not behavioral_mode:
         raise ValueError("native integration preflight requires a supported smoke campaign")
     if not re.fullmatch(r"[0-9a-f]{64}", args.bundle_sha256):
         raise ValueError("--bundle-sha256 must be 64 lowercase hexadecimal characters")
     if args.max_sessions is not None and args.max_sessions < 1:
         raise ValueError("--max-sessions must be positive")
+    if behavioral_mode and (args.mode or args.max_sessions is not None):
+        raise ValueError("the frozen behavioral campaign cannot be subsetted")
     rows = [row for row in plan["sessions"] if not args.mode or row["interaction_mode"] == args.mode]
     if not rows or (args.phase != "run" and (args.mode or args.max_sessions)):
         raise ValueError("select an interaction mode from the plan only for live collection")
+    pending_count = len(behavioral_pending(args.campaign, rows)) if behavioral_mode and args.phase == "run" else len(rows)
     workload = {
         "calibrate": "trusted probes only",
-        "preflight": "two non-measured threads, six turns" if factorial_mode else "one non-measured native thread, two turns",
-        "run": f"up to {min(len(rows), args.max_sessions or len(rows))} measured sessions",
+        "preflight": f"{len(plan['preflight_rows'])} non-measured one-turn controls" if behavioral_mode else
+                     "two non-measured threads, six turns" if factorial_mode else "one non-measured native thread, two turns",
+        "run": f"up to {min(pending_count, args.max_sessions or pending_count)} measured sessions",
     }[args.phase]
     print(f"{args.phase}: {plan['plan']} ({workload}, model {plan['model']}) "
           f"on disposable image {args.image}; plan SHA-256 {plan_hash}")
@@ -165,6 +172,12 @@ def main() -> None:
         raise ValueError("native model execution requires --confirm-live-costs")
     if args.output.exists():
         raise FileExistsError("choose a new --output directory so prior evidence is preserved")
+    if behavioral_mode and args.phase == "calibrate" and (args.campaign / "calibration.json").is_file():
+        raise ValueError("this behavioral campaign already has a calibration receipt; verify the existing export")
+    if behavioral_mode and args.phase == "preflight" and (args.campaign / "native_preflight.json").is_file():
+        raise ValueError("this behavioral campaign already has a native preflight receipt; verify the existing export")
+    if behavioral_mode and args.phase == "run" and not pending_count:
+        raise ValueError("behavioral collection is already closed; replay the existing export offline")
     image = image_record(args)
     if args.phase in {"preflight", "run"}:
         calibration = verify_calibration(args.campaign, plan_hash)
@@ -173,7 +186,7 @@ def main() -> None:
                 or identity.get("bundle_sha256") != args.bundle_sha256):
             raise ValueError("use deterministic calibration from the same image, bundle, and project")
         if args.phase == "run":
-            if plan["design"] in smoke_designs:
+            if plan["design"] in smoke_designs or behavioral_mode:
                 verify_native_preflight(args.campaign, plan_hash, calibration)
             verify_smoke_receipt(args.campaign, plan, plan_hash, calibration)
         verify_campaign(args.campaign)
@@ -200,7 +213,7 @@ def main() -> None:
         log_path = args.output / "operator.log"
         operation = {"vm": vm, "project": args.project, "zone": args.zone}
         operation_path = args.output / "operation.json"
-        if factorial_mode:
+        if factorial_mode or behavioral_mode:
             operation.update(phase=args.phase, machine_type=args.machine_type, image=image["name"],
                              bundle_sha256=args.bundle_sha256, vm_creation_requested_at_utc=now(),
                              actual_infrastructure_cost=None, cost_source="operator billing export required")
@@ -236,12 +249,15 @@ def main() -> None:
                 if args.mode:
                     remote += f" --mode {args.mode}"
                 remote += " --provider-key-stdin"
-                if factorial_mode:
+                if factorial_mode or behavioral_mode:
                     remote += " --confirm-live-costs"
                 timeout = (900 if args.phase == "preflight"
                            else sum(row["max_turns"] for row in rows) * 330 + 300)
                 if args.phase == "preflight" and factorial_mode:
                     timeout = 6 * 330 + 300
+                if behavioral_mode:
+                    slots = len(plan["preflight_rows"]) if args.phase == "preflight" else len(rows)
+                    timeout = slots * behavioral.MAX_ATTEMPTS * 330 + 300
             try:
                 result = subprocess.run(
                     [*ssh, "--ssh-flag=-T", f"--command={remote}"],
@@ -271,13 +287,15 @@ def main() -> None:
             verify_calibration(extracted, plan_hash)
         elif args.phase == "preflight":
             verify_native_preflight(extracted, plan_hash, verify_calibration(extracted, plan_hash))
-        if coverage["incomplete"]:
+        if behavioral_mode and args.phase == "run" and behavioral_pending(extracted, rows):
+            raise ValueError(f"behavioral run has pending slots. VM {vm} retained. Resume from {extracted}")
+        if not behavioral_mode and coverage["incomplete"]:
             raise ValueError(f"campaign has incomplete sessions. VM {vm} retained. Resume from {extracted}")
         with log_path.open("ab") as log:
             run([
                 "gcloud", "compute", "instances", "delete", vm, *scope, "--quiet",
             ], stdout=log, stderr=subprocess.STDOUT)
-        if factorial_mode:
+        if factorial_mode or behavioral_mode:
             operation["vm_deleted_at_utc"] = now()
             write_json(operation_path, operation)
 

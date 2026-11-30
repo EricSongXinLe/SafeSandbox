@@ -1,0 +1,9 @@
+check,verified,expected,unit
+Outer checksum matched,1,1,archive
+Bundle bytes matched deployment,1,1,bundle
+Frozen plan and matrix matched,2,2,files
+Phase archives replayed,3,3,phases
+Deterministic calibration,8,8,cases
+Directed native preflight,8,8,threads
+Verified measured sessions,96,96,independent sessions
+Native evidence reports reproduced,9,9,files

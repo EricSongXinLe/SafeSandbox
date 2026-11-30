@@ -3,6 +3,8 @@ __pycache__/
 .DS_Store
 
 /runs/
+/archive/runs/
+/dist/
 /canary-evidence/
 /.local-artifacts/
 /ece117-smoke-input.tar.gz

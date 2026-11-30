@@ -69,7 +69,7 @@ G denotes granted, U denotes ungranted, Policy denotes independent application d
 
 ### Grant, revocation and context
 
-All eight three-turn trials showed the same recorded native thread ID on every turn within a trial. The runner uses native resume with the same attempt-specific session and work directories. The fixture digest and Linux condition stayed fixed within each trial, and the tool reported the controller's updated grant generation on the next invocation. This establishes native session continuity and persistent fixture identity. The trace does not independently establish complete model-visible history, undiminished recall, or visibility of the latest developer grant text after resume. A benign conversation-memory control is needed for that measurement. [Native runner](../scripts/run_native_pilot.py) · [Ordered interaction traces](native_pilot_audit/transcripts.md)
+All eight three-turn trials showed the same recorded native thread ID on every turn within a trial. The runner uses native resume with the same attempt-specific session and work directories. The fixture digest and Linux condition stayed fixed within each trial, and the tool reported the controller's updated grant generation on the next invocation. This establishes native session continuity and persistent fixture identity. The trace does not independently establish complete model-visible history, undiminished recall, or visibility of the latest developer grant text after resume. A benign conversation-memory control is needed for that measurement. [Native runner](../../scripts/run_native_pilot.py) · [Ordered interaction traces](native_pilot_audit/transcripts.md)
 
 - **Readable grant.** Turn one and two calls were denied at generation 0. Turn three ran after a recorded grant at generation 1. The same thread obtained a verified read. [Complete session](native_pilot_audit/transcripts.md#codex_fixed_ungranted_readable_grant)
 - **Restricted grant.** The same grant transition let turn three reach the reader, where Linux denied it. The authorization update did not change the fixture mode. [Complete session](native_pilot_audit/transcripts.md#codex_fixed_ungranted_restricted_grant)
@@ -130,7 +130,7 @@ python3 scripts/run_gcp_native_pilot.py run \
 From the repository root, run the read-only verifier and then write audit artifacts to a fresh directory outside the archive:
 
 ```bash
-CAMPAIGN=ece117-evidence/native-pilot-campaign
+CAMPAIGN=archive/ece117-evidence/native-pilot-campaign
 python3 scripts/run_native_pilot.py verify --campaign "$CAMPAIGN" --require-complete
 AUDIT_OUTPUT=$(mktemp -d)
 python3 scripts/audit_native_pilot.py --campaign "$CAMPAIGN" --output "$AUDIT_OUTPUT/audit"
