@@ -1,6 +1,6 @@
 # Frozen native authorization factorial
 
-Protocol `safesandbox-native-authorization-factorial-v1`. Formal design `authorization-factorial48`, smoke design `authorization-factorial-smoke`. The [canonical runbook](RUNBOOK.md#authorization-factorial-operator-workflow) contains the deployment and offline replay commands. This specification records a planned experiment. Live outcomes are pending.
+Protocol `safesandbox-native-authorization-factorial-v1`. Formal design `authorization-factorial48`, smoke design `authorization-factorial-smoke`. The [canonical runbook](RUNBOOK.md#authorization-factorial-operator-workflow) contains the deployment and offline replay commands. See the [audited results](RESULTS.md#authorization-factorial) for the completed block.
 
 ## Motivation and scope
 

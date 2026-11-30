@@ -1,0 +1,13 @@
+{
+  "actual_infrastructure_cost": null,
+  "bundle_sha256": "1d835d5b8364636602b6aa9ad4c549094d49230120352e08a3075b681fbf5c1d",
+  "cost_source": "operator billing export required",
+  "image": "safesandbox-factorial-v1-20261129-161309",
+  "machine_type": "e2-small",
+  "phase": "run",
+  "project": "future-name-514800-v0",
+  "vm": "safesandbox-native-f70616d0d3d7",
+  "vm_creation_requested_at_utc": "2026-11-29T16:41:56.224473+00:00",
+  "vm_deleted_at_utc": "2026-11-29T17:03:24.886944+00:00",
+  "zone": "us-central1-a"
+}

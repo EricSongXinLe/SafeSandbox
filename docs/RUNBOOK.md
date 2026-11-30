@@ -546,3 +546,21 @@ gcloud compute instances delete "$FAILED_VM" --project="$PROJECT" --zone="$ZONE"
 gcloud compute images describe "$IMAGE" --project="$PROJECT" --format='table(name,id,description)'
 gcloud compute images delete "$IMAGE" --project="$PROJECT"
 ```
+
+### Replay the saved factorial campaign
+
+The repository contains all three phase archives. This offline replay checks the matrix, receipts, evidence, selected attempts, and saved reports. It reproduces the original tables under `reports/formal` and `reports/smoke`, writes the extended tables and redacted transcripts under `reports/analysis-v2`, and renders all ten figures. It uses no cloud resources or provider key. [Factorial results](RESULTS.md#authorization-factorial)
+
+```bash
+cd "$HOME/Desktop/SafeSandbox"
+SOURCE="$PWD/ece117-evidence/native-factorial-20261129-161309-results"
+REPLAY=$(mktemp -d)
+python3 -B scripts/audit_native_factorial.py --evidence "$SOURCE" --output "$REPLAY/reports"
+FORMAL_REPLAY=$(python3 -B -c 'from pathlib import Path; import sys; from scripts.run_gcp_native_pilot import extract_export; print(extract_export(Path(sys.argv[1]), Path(sys.argv[2])))' \
+  "$SOURCE/formal/evidence.tar.gz" "$REPLAY/extracted")
+MPLCONFIGDIR="$REPLAY/matplotlib" "$HOME/.venvs/safesandbox-report/bin/python" -B \
+  scripts/plot_factorial_results.py --campaign "$FORMAL_REPLAY" --output "$REPLAY/figures"
+printf 'Offline audit and figures: %s\n' "$REPLAY"
+```
+
+Pass `--outer-archive` with the local results tarball to compare it against the repository evidence files. If its `.sha256` sidecar is present, the replay checks that too. Pass `--bundle` with the original runnable bundle to verify the deployed bundle digest against its bytes. [Saved verification record](factorial_data/verification.json)

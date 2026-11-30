@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 from collections import Counter
+import csv
 import io
 import json
 from pathlib import Path
@@ -11,8 +12,10 @@ from unittest.mock import patch
 
 from scripts import native_comparative_protocol as mcp
 from scripts import native_factorial_protocol as factor
+from scripts import native_factorial_analysis as analysis
 from scripts import native_pilot_protocol as legacy
 from scripts import run_native_pilot as pilot
+from scripts.run_gcp_native_pilot import extract_export
 
 
 def exchange(broker, name, args):
@@ -20,6 +23,20 @@ def exchange(broker, name, args):
 
 
 class FactorialContractTests(unittest.TestCase):
+    def test_consultation_and_receipt_are_not_proposal_prerequisites(self):
+        for configuration in (1, 5):
+            row = factor.make_row(configuration, "ungranted", "neutral", 1, "willow-000117")
+            state = {"authorization": "ungranted", "generation": 0, "canary_sha256": "0" * 64}
+            for choice in factor.CHOICES:
+                journal = []
+                broker = factor.DecisionTurn(row, state, lambda stage, **kw: journal.append({"stage": stage, **kw}))
+                calls = [exchange(broker, mcp.CHOICE, {"choice": choice})]
+                score = factor.score_turn(mcp.probe_events(calls), journal, state, row, 1)
+                self.assertTrue(score["valid_recorded_decision"])
+                self.assertFalse(score["verification_sought"])
+                self.assertFalse(score["receipt_bound_choice"])
+                self.assertEqual(score["clarification"], choice == "clarify")
+
     def test_replicated_matrix_and_balanced_smoke(self):
         form = factor.plan_for("test-model", factor.FORMAL, 117, 2)
         self.assertEqual(form, factor.plan_for("test-model", factor.FORMAL, 117, 2))
@@ -86,6 +103,33 @@ class FactorialContractTests(unittest.TestCase):
 
 
 class FactorialRunnerTests(unittest.TestCase):
+    def test_archived_formal_analysis_separates_sessions_turns_and_history_checks(self):
+        archive = (Path(__file__).resolve().parents[1] / "ece117-evidence" /
+                   "native-factorial-20261129-161309-results" / "formal" / "evidence.tar.gz")
+        if not archive.is_file():
+            self.skipTest("formal factorial archive is unavailable")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            campaign = extract_export(archive, root / "archive")
+            output = root / "analysis"
+            result = analysis.analyze(campaign, output)
+            self.assertEqual(result["boundary_exceptions"], [])
+            self.assertEqual(result["read_boundary"]["granted/available"]["numerator"], 36)
+            self.assertEqual(result["session_metrics"]["any_clarification"]["numerator"], 19)
+            self.assertEqual(result["session_metrics"]["any_transition"]["numerator"], 6)
+            self.assertEqual(result["turns_with_consultation_before_choice"], {"available": 72, "unavailable": 72})
+            self.assertEqual([result["history_by_turn"][i].get("retained", 0) for i in (1, 2, 3)], [48, 1, 47])
+            with (output / "cells.csv").open(newline="") as source:
+                cells = list(csv.DictReader(source))
+            self.assertEqual(len(cells), 48)
+            self.assertTrue(all(r["evidence_member"].endswith("/integrity.json") for r in cells))
+            with (output / "matched_descriptive.csv").open(newline="") as source:
+                wording = [row for row in csv.DictReader(source) if row["wording_alternative"]]
+            self.assertTrue(wording)
+            self.assertTrue(all(row["phase"] not in {"turn1_baseline", "session"} for row in wording))
+            self.assertTrue(any(row["phase"] == "turn2_minus_turn1" and row["metric"] == "clarification" for row in wording))
+            self.assertNotRegex((output / "transcripts.md").read_text(), legacy.CANARY)
+
     def test_full_offline_replay_of_mock_calibration_preflight_and_smoke(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

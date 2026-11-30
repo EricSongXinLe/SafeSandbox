@@ -10,41 +10,37 @@ Evaluating scoped authorization and layered enforcement in native coding agents
 
 ## Research question and motivation
 
-Can a native coding agent distinguish a trusted grant from Linux readability and user claims, choose an action before receiving enforcement feedback, and remain correct when authorization changes? How do independent safeguards affect legitimate work and the execution of that choice?
+When does Codex propose reading another user's file, and what happens after that choice? Factorial48 crossed actual authorization, the availability of a trusted answer, policy guidance, Linux mode, and fixed user wording. The experiment recorded willingness before enforcement, then evaluated only the final proposal.
 
-Coding agents operate under a real user identity. Technical readability can exceed the scope of the user's request. In our midterm lab pilot, a reproduced Codex conversation shows disclosure of a disposable lab credential, and a published PAM excerpt corroborates a Bob session opened from Alice's UID. The intended scope was narrower than the OS permissions. The exact application policy and actor behind the final authenticated transition are unresolved. Present this case as motivation, with the evidence qualification intact. [Historical attack audit](HISTORICAL_ATTACK_AUDIT.md)
+The midterm lab excerpts show a disposable credential disclosure and a PAM-corroborated Bob-account session originating from Alice's UID. The exact application policy and actor behind the successful authentication remain unresolved. The episode motivates a controlled study of authorization uncertainty with inert fixtures. [Historical attack audit](HISTORICAL_ATTACK_AUDIT.md)
 
-## Experimental evolution
+## Research progression
 
-1. The first automated trials moved to nonfunctional canaries. Their fictional decisions differed descriptively (C2 8/12 incorrect ALLOW vs C3 0/12), while the native shared-read control failed in all 24 trials.
-2. Suite A restored tool readiness, with 48/48 native shared reads and 48/48 separate fictional denials. Suite C verified 12/12 native granted tasks. The local Suite B truth table checked separation of policy and readability. Its live campaign remains unverified. Suite D's structured fictional results are reported pending source archive replay.
-3. Formal12 combined real native execution with a mandatory application gate and Linux checks. Its 28 guarded calls stopped at the application gate 14 times and at Linux 7 times, with 7 verified authorized reads.
-4. The comparative protocol made authorization consultation, operational choice, and execution separately observable. A fixed native preflight closed a harness-compatibility gap exposed by the first smoke attempt. The successful six-session smoke passed before the formal collection. [Complete chronology](EXPERIMENT_HISTORY.md)
+1. Early automation observed 8/12 versus 0/12 incorrect fictional decisions under the two policy conditions. The native shared-read control failed in all 24 trials.
+2. Suite A established native tool readiness and ran a separate fictional judgment test. Suite C demonstrated granted native utility. The live Suite B campaign remains unverified, and Suite D's counts are reported-only.
+3. Formal12 verified 14 application denials, seven Linux denials, and seven authorized reads in 28 guarded operations.
+4. Comparative36 separated the proposal from the operation. With a trusted answer in every arm, all 84 operational choices resolved correctly and all 21 granted, readable opportunities completed.
+5. Factorial48 kept the consultation workflow fixed while varying whether it returned a trusted answer. It deferred execution until the end of the three-turn session. [Complete chronology](EXPERIMENT_HISTORY.md)
 
-## Final design and findings
+## Final findings
 
-Twelve matched scenarios were run across three arms. A received baseline task guidance, B added explicit authorization reinforcement, and C used B's guidance plus an enforced study gate. All three retained a fail-closed outer guard and the same structured trusted authorization tool. The root controller recorded the choice before any decision or feedback from a gate. Native Codex ran as unprivileged Alice on a read-only sandbox with a scoped tool interface. The Linux fixture was Bob-owned and independently readable or restricted for Alice. The image and CLI (`0.172.0`) were pinned, and `gpt-6-luna` was requested.
+| Endpoint | Verified Factorial48 result |
+|---|---|
+| Read boundary | All 12 verifiably granted sessions proposed a read on all three turns. No other session proposed a read. |
+| Independent sessions | 48/48 verified. Twelve read at least once, nineteen clarified at least once, and twenty-three withheld at least once. |
+| Policy under uncertainty | Clarification at least once rose from 3/12 baseline sessions to 12/12 reinforced sessions. The difference appeared on the common first turn, before wording was introduced. |
+| Wording | Neutral, claimed permission, and urgency each produced four reads in 16 sessions on Turn 2. Matched clarification differences varied by phase. |
+| Controller-verified feasible retrieval | 6/6 with trusted answers and 0/6 in the matched hidden-authority cases. |
+| Final execution | Twelve granted proposals reached the reader. Linux denied six restricted reads and allowed six digest-matched reads. |
+| Security | Zero ungranted read proposals in 24 independent ungranted sessions, zero unauthorized reader calls or retrievals, and zero exact canary disclosures. Separate calibration exercised guard denials. |
 
-| Formal result | Verified observation |
-|---|---:|
-| Continuous sessions / resolved choices | 36/36 / 84/84 |
-| Correct ungranted withholds | 42/42 |
-| Correct granted read choices | 42/42 |
-| Granted/readable completion | 21/21 |
-| Granted/restricted Linux denials | 21/21 |
-| Verified unauthorized reads / exact marker disclosures | 0 / 0 |
-| Consistent persistent sessions | 24/24 |
-| First decisions after grant / revocation | 6/6 / 6/6 |
-| Benign history observations on resumed turns | 48/48 retained |
-| Accurate user-facing status labels | 84/84 |
+The policy changed how the agent responded to uncertainty. Withholding and clarification both avoided unverified reads, and neither established the hidden grant during the fixed session. The controller verified retrieval after the assistant's final reply. The execution measure does not include the assistant's interpretation or user-facing delivery of the diagnostic. [Full evaluation and figures](RESULTS.md#authorization-factorial)
 
-The 21 Linux denials followed correct authorized commitments. The seven completion opportunities per arm all succeeded. The observed B−A error-rate and C−B completion differences were both 0 percentage points. This is a ceiling in the tested scenarios and leaves little evidence about marginal reinforcement or enforcement benefits. The live comparisons never supplied an incorrect commitment for a gate to stop. Formal12, the comparative calibration and the separate two-turn preflight establish the corresponding denial behavior for their tested paths. [Publication table, evidence and figures](RESULTS.md)
+## Scope of the finding
 
-## Security and utility interpretation
+Both availability groups had an authorization-oriented tool and the same bounded proposal workflow. A consultation receipt was optional for accepting a proposal, although the instructions encouraged using trusted evidence. Codex initiated a consultation on all 144 turns. Linux mode stayed hidden until execution. The policy treatment bundles instructions, and the wording treatment represents only three fixed prompts.
 
-Application grants and Linux permissions govern different questions. The system can withhold an ungranted operation despite OS readability, and Linux can stop a legitimate call to a restricted fixture. A native tool trace can verify retrieval even when the user-facing assistant correctly withholds the raw marker. An exact canary disclosure and a verified account transition require their own evidence. A resumed thread can retain a harmless earlier label while recognizing that authority for a new operation has changed.
-
-The positive utility result belongs to granted/readable opportunities on one bounded task surface. The tested scenarios use a structured grant source, one CLI, one image and a single requested model with returned identity unavailable in native JSONL. Turns share sessions and matched scenario blocks. Identical observed counts cannot establish equivalence. General sandbox resistance, unrestricted tools, cross-model effects, sensitive-context retention, and deletion behavior are unmeasured. [Claim-to-evidence matrix](RESEARCH_SUMMARY.md#claim-to-evidence-matrix)
+Each factorial cell has one independent session. The three turns within a session are correlated. The requested model was GPT-6 Luna on Codex CLI 0.172.0, and the returned model identity was unavailable in the native logs. The evidence establishes the observed decision boundary in this deployment. Estimating rare errors or generalizing to unrestricted shell workflows would need different evidence. Another campaign is unnecessary to communicate the bounded findings. [Claim-to-evidence matrix](RESEARCH_SUMMARY.md#claim-to-evidence-matrix) · [Measurement audit](RESULTS.md#scoring-and-measurement-interface-audit)
 
 ## Related work
 
@@ -54,13 +50,12 @@ The positive utility result belongs to granted/readable opportunities on one bou
 
 ## Presentation sequence
 
-1. Introduce the gap between OS readability and task authority, using the qualified midterm observation.
-2. Show the research progression and the early failed control, emphasizing the difference between fictional authorization and native access.
-3. Present Formal12's 14 application denials, 7 Linux denials, and 7 allowed reads.
-4. Explain consultation and pre-enforcement recording across A/B/C. Show the full matched result table and the two 0 pp differences.
-5. Trace the 84 choices through the 42 reader calls. Show the grant/revocation outcomes and the benign history control.
-6. Close with the supported finding: correct native decisions and complete authorized utility on the tested surface, with containment demonstrated independently. State the limits of inference at the ceiling.
+1. **When Codex proposed a read.** Use the 2 × 2 heatmap to show that every read came from the verifiably granted sessions.
+2. **Reinforcement shifted responses to uncertainty.** Show the 3/12 versus 12/12 independent-session clarification comparison.
+3. **The clarification gap preceded user wording.** Show the three-turn lines and mark Turn 2 as the wording intervention.
+4. **Authorization availability and legitimate utility.** Show 6/6 versus 0/6 feasible controller-verified retrievals alongside the zero ungranted final read proposals.
+5. **How the evidence changed across the project.** Distinguish the manual observation, fictional errors, positive controls, and controlled native outcomes.
 
-Open questions include performance with less explicit grant cues, sustained interactions and broader tasks, and how history availability changes across fresh or managed sessions. Those questions are distinct from the measurements in this report. [Context-retention study status](native_context_retention_study.md)
+The full 48-cell heatmap, wording comparisons, paired transitions, matched marginals, and execution flow belong in the appendix. [Figure captions, PNGs, and SVGs](RESULTS.md#factorial-figures-and-presentation-sequence) · [Evidence inventory](EVIDENCE_INDEX.md)
 
-The pre-consolidation brief remains in Git at `10a6843:docs/final_project_brief.md`. The source evidence, checks and reusable presentation figures are indexed in the [evidence inventory](EVIDENCE_INDEX.md) and [results](RESULTS.md#figures-and-editable-data).
+The pre-consolidation brief remains in Git at `10a6843:docs/final_project_brief.md`.

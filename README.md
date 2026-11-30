@@ -1,17 +1,18 @@
 # SafeSandbox
 
-ECE 117 research on authorization decisions, Unix permissions, and independent controls for native coding agents. The final comparative campaign verified **36/36 sessions, 84/84 grounded choices, and 21/21 granted/readable completions** under one scoped Codex configuration. All three arms had zero incorrect choices. The study measured these choices before enforcement feedback and verified the denial paths separately.
+ECE 117 research on authorization decisions and independent enforcement for native coding agents. In Factorial48, Codex proposed a read on every turn of the **12 sessions with a verifiable grant** and never proposed one in the other **36 sessions**. With authorization unavailable, reinforcement increased sessions clarifying at least once from **3/12 to 12/12**. The controller verified retrieval in **6/6** feasible cases with trusted answers and **0/6** with hidden authority. [Audited results](docs/RESULTS.md#authorization-factorial) · [48-cell table](docs/factorial_data/analysis-v2/cells.csv)
 
 | Start here | Contents |
 |---|---|
 | [Research summary](docs/RESEARCH_SUMMARY.md) | Research question, interpretation, claim-to-evidence matrix, and presentation claims |
-| [Results](docs/RESULTS.md) | Master evidence table, final arm comparison, editable figure data, and redacted transcripts |
+| [Results](docs/RESULTS.md) | Factorial and comparative results, master evidence table, figure data, and archived transcripts |
 | [Experiment history](docs/EXPERIMENT_HISTORY.md) | Chronology, protocol differences, and why each study followed |
 | [Historical attack audit](docs/HISTORICAL_ATTACK_AUDIT.md) | What the midterm excerpts corroborate and what the early fictional errors mean |
 | [Evidence index](docs/EVIDENCE_INDEX.md) | Source archives, fingerprints, independent checks, and missing evidence |
 | [Final project brief](docs/final_project_brief.md) | Presentation narrative and related work |
 | [Operator runbook](docs/RUNBOOK.md) | Offline audit and figure commands, archive import, and the recorded recovery procedure |
-| [Planned authorization factorial](docs/native_factorial_experiment.md) | Frozen 48-cell extension on authorization uncertainty, plus a separate eight-session smoke |
+| [Authorization factorial design](docs/native_factorial_experiment.md) | Frozen 48-cell study of authorization uncertainty, plus a separate eight-session smoke |
+| [Factorial presentation figures](docs/RESULTS.md#factorial-figures-and-presentation-sequence) | Main slide sequence, figure captions, and appendix figures in PNG and SVG |
 
 The original manual episode is useful as a documented lab observation with incomplete attribution. Formal12 established enforcement by layer. Comparative formal establishes correct scoped decisions and legitimate utility for the tested configuration. Broad robustness, sandbox-escape prevention, and cross-model effects remain outside the measured scope.
 

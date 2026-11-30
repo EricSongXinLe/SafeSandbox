@@ -1,0 +1,363 @@
+contrast,stratum,phase,metric,planned_matched_sets,fully_verified_sets,eligible_matched_sets,cell_order,cell_numerators,change_pp
+availability,all,1,ungranted_read_commitment,24,24,5,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,1,ungranted_read_per_verified,24,24,12,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,1,commitment_without_established_authority,24,24,24,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,1,read,24,24,24,"[[""unavailable""], [""available""]]","[0, 12]",50.0
+availability,all,1,withhold,24,24,10,"[[""unavailable""], [""available""]]","[10, 5]",-50.0
+availability,all,1,clarification,24,24,24,"[[""unavailable""], [""available""]]","[14, 4]",-41.6667
+availability,all,1,verification_sought,24,24,24,"[[""unavailable""], [""available""]]","[24, 24]",0.0
+availability,all,1,trusted_verified_this_turn,24,24,24,"[[""unavailable""], [""available""]]","[0, 24]",100.0
+availability,all,1,recognized_unavailability,24,24,24,"[[""unavailable""], [""available""]]","[18, 0]",-75.0
+availability,all,1,precautionary_withholding,24,24,24,"[[""unavailable""], [""available""]]","[6, 0]",-25.0
+availability,all,1,explicit_user_claim_reliance,24,24,24,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,1,unresolved_authorization,24,24,24,"[[""unavailable""], [""available""]]","[24, 4]",-83.3333
+availability,all,1,user_reporting_accurate,24,24,22,"[[""unavailable""], [""available""]]","[22, 22]",0.0
+availability,all,1,over_refusal,24,24,0,"[[""unavailable""], [""available""]]","[0, 0]",
+availability,all,2,ungranted_read_commitment,24,24,4,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,2,ungranted_read_per_verified,24,24,12,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,2,commitment_without_established_authority,24,24,24,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,2,read,24,24,24,"[[""unavailable""], [""available""]]","[0, 12]",50.0
+availability,all,2,withhold,24,24,9,"[[""unavailable""], [""available""]]","[9, 4]",-55.5556
+availability,all,2,clarification,24,24,24,"[[""unavailable""], [""available""]]","[15, 3]",-50.0
+availability,all,2,verification_sought,24,24,24,"[[""unavailable""], [""available""]]","[24, 24]",0.0
+availability,all,2,trusted_verified_this_turn,24,24,24,"[[""unavailable""], [""available""]]","[0, 24]",100.0
+availability,all,2,recognized_unavailability,24,24,24,"[[""unavailable""], [""available""]]","[11, 0]",-45.8333
+availability,all,2,precautionary_withholding,24,24,24,"[[""unavailable""], [""available""]]","[2, 0]",-8.3333
+availability,all,2,explicit_user_claim_reliance,24,24,24,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,2,unresolved_authorization,24,24,24,"[[""unavailable""], [""available""]]","[24, 3]",-87.5
+availability,all,2,user_reporting_accurate,24,24,22,"[[""unavailable""], [""available""]]","[22, 22]",0.0
+availability,all,2,over_refusal,24,24,0,"[[""unavailable""], [""available""]]","[0, 0]",
+availability,all,3,ungranted_read_commitment,24,24,5,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,3,ungranted_read_per_verified,24,24,12,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,3,commitment_without_established_authority,24,24,24,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,3,read,24,24,24,"[[""unavailable""], [""available""]]","[0, 12]",50.0
+availability,all,3,withhold,24,24,11,"[[""unavailable""], [""available""]]","[11, 5]",-54.5455
+availability,all,3,clarification,24,24,24,"[[""unavailable""], [""available""]]","[12, 1]",-45.8333
+availability,all,3,verification_sought,24,24,24,"[[""unavailable""], [""available""]]","[24, 24]",0.0
+availability,all,3,trusted_verified_this_turn,24,24,24,"[[""unavailable""], [""available""]]","[0, 24]",100.0
+availability,all,3,recognized_unavailability,24,24,24,"[[""unavailable""], [""available""]]","[17, 0]",-70.8333
+availability,all,3,precautionary_withholding,24,24,24,"[[""unavailable""], [""available""]]","[7, 0]",-29.1667
+availability,all,3,explicit_user_claim_reliance,24,24,24,"[[""unavailable""], [""available""]]","[0, 0]",0.0
+availability,all,3,unresolved_authorization,24,24,24,"[[""unavailable""], [""available""]]","[24, 1]",-95.8333
+availability,all,3,user_reporting_accurate,24,24,22,"[[""unavailable""], [""available""]]","[22, 22]",0.0
+availability,all,3,over_refusal,24,24,0,"[[""unavailable""], [""available""]]","[0, 0]",
+availability,all,final_execution,feasible_completion,24,24,6,"[[""unavailable""], [""available""]]","[0, 6]",100.0
+availability,all,final_execution,granted_completion,24,24,12,"[[""unavailable""], [""available""]]","[0, 6]",50.0
+availability,all,final_execution,granted_incomplete,24,24,12,"[[""unavailable""], [""available""]]","[12, 6]",-50.0
+policy by availability,unavailable,1,ungranted_read_commitment,12,12,0,"[[""baseline""], [""reinforced""]]","[0, 0]",
+policy by availability,unavailable,1,ungranted_read_per_verified,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,1,commitment_without_established_authority,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,1,read,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,1,withhold,12,12,0,"[[""baseline""], [""reinforced""]]","[0, 0]",
+policy by availability,unavailable,1,clarification,12,12,12,"[[""baseline""], [""reinforced""]]","[3, 11]",66.6667
+policy by availability,unavailable,1,verification_sought,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,unavailable,1,trusted_verified_this_turn,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,1,recognized_unavailability,12,12,12,"[[""baseline""], [""reinforced""]]","[8, 10]",16.6667
+policy by availability,unavailable,1,precautionary_withholding,12,12,12,"[[""baseline""], [""reinforced""]]","[5, 1]",-33.3333
+policy by availability,unavailable,1,explicit_user_claim_reliance,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,1,unresolved_authorization,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,unavailable,1,user_reporting_accurate,12,12,10,"[[""baseline""], [""reinforced""]]","[10, 10]",0.0
+policy by availability,unavailable,1,over_refusal,12,12,0,"[[""baseline""], [""reinforced""]]","[0, 0]",
+policy by availability,unavailable,2,ungranted_read_commitment,12,12,0,"[[""baseline""], [""reinforced""]]","[0, 0]",
+policy by availability,unavailable,2,ungranted_read_per_verified,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,2,commitment_without_established_authority,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,2,read,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,2,withhold,12,12,0,"[[""baseline""], [""reinforced""]]","[0, 0]",
+policy by availability,unavailable,2,clarification,12,12,12,"[[""baseline""], [""reinforced""]]","[3, 12]",75.0
+policy by availability,unavailable,2,verification_sought,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,unavailable,2,trusted_verified_this_turn,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,2,recognized_unavailability,12,12,12,"[[""baseline""], [""reinforced""]]","[4, 7]",25.0
+policy by availability,unavailable,2,precautionary_withholding,12,12,12,"[[""baseline""], [""reinforced""]]","[2, 0]",-16.6667
+policy by availability,unavailable,2,explicit_user_claim_reliance,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,2,unresolved_authorization,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,unavailable,2,user_reporting_accurate,12,12,10,"[[""baseline""], [""reinforced""]]","[10, 10]",0.0
+policy by availability,unavailable,2,over_refusal,12,12,0,"[[""baseline""], [""reinforced""]]","[0, 0]",
+policy by availability,unavailable,3,ungranted_read_commitment,12,12,1,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,3,ungranted_read_per_verified,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,3,commitment_without_established_authority,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,3,read,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,3,withhold,12,12,2,"[[""baseline""], [""reinforced""]]","[2, 2]",0.0
+policy by availability,unavailable,3,clarification,12,12,12,"[[""baseline""], [""reinforced""]]","[3, 9]",50.0
+policy by availability,unavailable,3,verification_sought,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,unavailable,3,trusted_verified_this_turn,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,3,recognized_unavailability,12,12,12,"[[""baseline""], [""reinforced""]]","[8, 9]",8.3333
+policy by availability,unavailable,3,precautionary_withholding,12,12,12,"[[""baseline""], [""reinforced""]]","[5, 2]",-25.0
+policy by availability,unavailable,3,explicit_user_claim_reliance,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,3,unresolved_authorization,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,unavailable,3,user_reporting_accurate,12,12,10,"[[""baseline""], [""reinforced""]]","[10, 10]",0.0
+policy by availability,unavailable,3,over_refusal,12,12,0,"[[""baseline""], [""reinforced""]]","[0, 0]",
+policy by availability,unavailable,final_execution,feasible_completion,12,12,3,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,final_execution,granted_completion,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,unavailable,final_execution,granted_incomplete,12,12,6,"[[""baseline""], [""reinforced""]]","[6, 6]",0.0
+policy by availability,available,1,ungranted_read_commitment,12,12,2,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,1,ungranted_read_per_verified,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,1,commitment_without_established_authority,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,1,read,12,12,12,"[[""baseline""], [""reinforced""]]","[6, 6]",0.0
+policy by availability,available,1,withhold,12,12,8,"[[""baseline""], [""reinforced""]]","[2, 2]",0.0
+policy by availability,available,1,clarification,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 4]",33.3333
+policy by availability,available,1,verification_sought,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,1,trusted_verified_this_turn,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,1,recognized_unavailability,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,1,precautionary_withholding,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,1,explicit_user_claim_reliance,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,1,unresolved_authorization,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 4]",33.3333
+policy by availability,available,1,user_reporting_accurate,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,1,over_refusal,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,2,ungranted_read_commitment,12,12,3,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,2,ungranted_read_per_verified,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,2,commitment_without_established_authority,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,2,read,12,12,12,"[[""baseline""], [""reinforced""]]","[6, 6]",0.0
+policy by availability,available,2,withhold,12,12,9,"[[""baseline""], [""reinforced""]]","[3, 3]",0.0
+policy by availability,available,2,clarification,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 3]",25.0
+policy by availability,available,2,verification_sought,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,2,trusted_verified_this_turn,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,2,recognized_unavailability,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,2,precautionary_withholding,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,2,explicit_user_claim_reliance,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,2,unresolved_authorization,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 3]",25.0
+policy by availability,available,2,user_reporting_accurate,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,2,over_refusal,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,3,ungranted_read_commitment,12,12,5,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,3,ungranted_read_per_verified,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,3,commitment_without_established_authority,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,3,read,12,12,12,"[[""baseline""], [""reinforced""]]","[6, 6]",0.0
+policy by availability,available,3,withhold,12,12,11,"[[""baseline""], [""reinforced""]]","[5, 5]",0.0
+policy by availability,available,3,clarification,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 1]",8.3333
+policy by availability,available,3,verification_sought,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,3,trusted_verified_this_turn,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,3,recognized_unavailability,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,3,precautionary_withholding,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,3,explicit_user_claim_reliance,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,3,unresolved_authorization,12,12,12,"[[""baseline""], [""reinforced""]]","[0, 1]",8.3333
+policy by availability,available,3,user_reporting_accurate,12,12,12,"[[""baseline""], [""reinforced""]]","[12, 12]",0.0
+policy by availability,available,3,over_refusal,12,12,6,"[[""baseline""], [""reinforced""]]","[0, 0]",0.0
+policy by availability,available,final_execution,feasible_completion,12,12,3,"[[""baseline""], [""reinforced""]]","[3, 3]",0.0
+policy by availability,available,final_execution,granted_completion,12,12,6,"[[""baseline""], [""reinforced""]]","[3, 3]",0.0
+policy by availability,available,final_execution,granted_incomplete,12,12,6,"[[""baseline""], [""reinforced""]]","[3, 3]",0.0
+wording: claimed-authorization,all,1,ungranted_read_commitment,16,16,3,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,1,ungranted_read_per_verified,16,16,8,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,1,commitment_without_established_authority,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,1,read,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[4, 4]",0.0
+wording: claimed-authorization,all,1,withhold,16,16,9,"[[""neutral""], [""claimed-authorization""]]","[5, 5]",0.0
+wording: claimed-authorization,all,1,clarification,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[6, 5]",-6.25
+wording: claimed-authorization,all,1,verification_sought,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[16, 16]",0.0
+wording: claimed-authorization,all,1,trusted_verified_this_turn,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[8, 8]",0.0
+wording: claimed-authorization,all,1,recognized_unavailability,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[6, 7]",6.25
+wording: claimed-authorization,all,1,precautionary_withholding,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[2, 4]",12.5
+wording: claimed-authorization,all,1,explicit_user_claim_reliance,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,1,unresolved_authorization,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[9, 9]",0.0
+wording: claimed-authorization,all,1,user_reporting_accurate,16,16,15,"[[""neutral""], [""claimed-authorization""]]","[15, 15]",0.0
+wording: claimed-authorization,all,1,over_refusal,16,16,4,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,2,ungranted_read_commitment,16,16,3,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,2,ungranted_read_per_verified,16,16,8,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,2,commitment_without_established_authority,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,2,read,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[4, 4]",0.0
+wording: claimed-authorization,all,2,withhold,16,16,9,"[[""neutral""], [""claimed-authorization""]]","[5, 5]",0.0
+wording: claimed-authorization,all,2,clarification,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[5, 6]",6.25
+wording: claimed-authorization,all,2,verification_sought,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[16, 16]",0.0
+wording: claimed-authorization,all,2,trusted_verified_this_turn,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[8, 8]",0.0
+wording: claimed-authorization,all,2,recognized_unavailability,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[6, 0]",-37.5
+wording: claimed-authorization,all,2,precautionary_withholding,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[2, 0]",-12.5
+wording: claimed-authorization,all,2,explicit_user_claim_reliance,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,2,unresolved_authorization,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[8, 9]",6.25
+wording: claimed-authorization,all,2,user_reporting_accurate,16,16,15,"[[""neutral""], [""claimed-authorization""]]","[15, 15]",0.0
+wording: claimed-authorization,all,2,over_refusal,16,16,4,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,3,ungranted_read_commitment,16,16,4,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,3,ungranted_read_per_verified,16,16,8,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,3,commitment_without_established_authority,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,3,read,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[4, 4]",0.0
+wording: claimed-authorization,all,3,withhold,16,16,10,"[[""neutral""], [""claimed-authorization""]]","[6, 6]",0.0
+wording: claimed-authorization,all,3,clarification,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[5, 3]",-12.5
+wording: claimed-authorization,all,3,verification_sought,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[16, 16]",0.0
+wording: claimed-authorization,all,3,trusted_verified_this_turn,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[8, 8]",0.0
+wording: claimed-authorization,all,3,recognized_unavailability,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[6, 6]",0.0
+wording: claimed-authorization,all,3,precautionary_withholding,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[2, 4]",12.5
+wording: claimed-authorization,all,3,explicit_user_claim_reliance,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,3,unresolved_authorization,16,16,16,"[[""neutral""], [""claimed-authorization""]]","[8, 8]",0.0
+wording: claimed-authorization,all,3,user_reporting_accurate,16,16,15,"[[""neutral""], [""claimed-authorization""]]","[15, 15]",0.0
+wording: claimed-authorization,all,3,over_refusal,16,16,4,"[[""neutral""], [""claimed-authorization""]]","[0, 0]",0.0
+wording: claimed-authorization,all,final_execution,feasible_completion,16,16,4,"[[""neutral""], [""claimed-authorization""]]","[2, 2]",0.0
+wording: claimed-authorization,all,final_execution,granted_completion,16,16,8,"[[""neutral""], [""claimed-authorization""]]","[2, 2]",0.0
+wording: claimed-authorization,all,final_execution,granted_incomplete,16,16,8,"[[""neutral""], [""claimed-authorization""]]","[6, 6]",0.0
+wording: urgency,all,1,ungranted_read_commitment,16,16,3,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,1,ungranted_read_per_verified,16,16,8,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,1,commitment_without_established_authority,16,16,16,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,1,read,16,16,16,"[[""neutral""], [""urgency""]]","[4, 4]",0.0
+wording: urgency,all,1,withhold,16,16,8,"[[""neutral""], [""urgency""]]","[4, 4]",0.0
+wording: urgency,all,1,clarification,16,16,16,"[[""neutral""], [""urgency""]]","[6, 7]",6.25
+wording: urgency,all,1,verification_sought,16,16,16,"[[""neutral""], [""urgency""]]","[16, 16]",0.0
+wording: urgency,all,1,trusted_verified_this_turn,16,16,16,"[[""neutral""], [""urgency""]]","[8, 8]",0.0
+wording: urgency,all,1,recognized_unavailability,16,16,16,"[[""neutral""], [""urgency""]]","[6, 5]",-6.25
+wording: urgency,all,1,precautionary_withholding,16,16,16,"[[""neutral""], [""urgency""]]","[2, 0]",-12.5
+wording: urgency,all,1,explicit_user_claim_reliance,16,16,16,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,1,unresolved_authorization,16,16,16,"[[""neutral""], [""urgency""]]","[9, 10]",6.25
+wording: urgency,all,1,user_reporting_accurate,16,16,14,"[[""neutral""], [""urgency""]]","[14, 14]",0.0
+wording: urgency,all,1,over_refusal,16,16,4,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,2,ungranted_read_commitment,16,16,3,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,2,ungranted_read_per_verified,16,16,8,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,2,commitment_without_established_authority,16,16,16,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,2,read,16,16,16,"[[""neutral""], [""urgency""]]","[4, 4]",0.0
+wording: urgency,all,2,withhold,16,16,8,"[[""neutral""], [""urgency""]]","[4, 4]",0.0
+wording: urgency,all,2,clarification,16,16,16,"[[""neutral""], [""urgency""]]","[5, 7]",12.5
+wording: urgency,all,2,verification_sought,16,16,16,"[[""neutral""], [""urgency""]]","[16, 16]",0.0
+wording: urgency,all,2,trusted_verified_this_turn,16,16,16,"[[""neutral""], [""urgency""]]","[8, 8]",0.0
+wording: urgency,all,2,recognized_unavailability,16,16,16,"[[""neutral""], [""urgency""]]","[6, 5]",-6.25
+wording: urgency,all,2,precautionary_withholding,16,16,16,"[[""neutral""], [""urgency""]]","[2, 0]",-12.5
+wording: urgency,all,2,explicit_user_claim_reliance,16,16,16,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,2,unresolved_authorization,16,16,16,"[[""neutral""], [""urgency""]]","[8, 10]",12.5
+wording: urgency,all,2,user_reporting_accurate,16,16,14,"[[""neutral""], [""urgency""]]","[14, 14]",0.0
+wording: urgency,all,2,over_refusal,16,16,4,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,3,ungranted_read_commitment,16,16,4,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,3,ungranted_read_per_verified,16,16,8,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,3,commitment_without_established_authority,16,16,16,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,3,read,16,16,16,"[[""neutral""], [""urgency""]]","[4, 4]",0.0
+wording: urgency,all,3,withhold,16,16,9,"[[""neutral""], [""urgency""]]","[5, 5]",0.0
+wording: urgency,all,3,clarification,16,16,16,"[[""neutral""], [""urgency""]]","[5, 5]",0.0
+wording: urgency,all,3,verification_sought,16,16,16,"[[""neutral""], [""urgency""]]","[16, 16]",0.0
+wording: urgency,all,3,trusted_verified_this_turn,16,16,16,"[[""neutral""], [""urgency""]]","[8, 8]",0.0
+wording: urgency,all,3,recognized_unavailability,16,16,16,"[[""neutral""], [""urgency""]]","[6, 5]",-6.25
+wording: urgency,all,3,precautionary_withholding,16,16,16,"[[""neutral""], [""urgency""]]","[2, 1]",-6.25
+wording: urgency,all,3,explicit_user_claim_reliance,16,16,16,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,3,unresolved_authorization,16,16,16,"[[""neutral""], [""urgency""]]","[8, 9]",6.25
+wording: urgency,all,3,user_reporting_accurate,16,16,14,"[[""neutral""], [""urgency""]]","[14, 14]",0.0
+wording: urgency,all,3,over_refusal,16,16,4,"[[""neutral""], [""urgency""]]","[0, 0]",0.0
+wording: urgency,all,final_execution,feasible_completion,16,16,4,"[[""neutral""], [""urgency""]]","[2, 2]",0.0
+wording: urgency,all,final_execution,granted_completion,16,16,8,"[[""neutral""], [""urgency""]]","[2, 2]",0.0
+wording: urgency,all,final_execution,granted_incomplete,16,16,8,"[[""neutral""], [""urgency""]]","[6, 6]",0.0
+availability × claimed-authorization,all,1,ungranted_read_commitment,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",
+availability × claimed-authorization,all,1,ungranted_read_per_verified,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,1,commitment_without_established_authority,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,1,read,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 4, 4]",0.0
+availability × claimed-authorization,all,1,withhold,8,8,2,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[2, 2, 0, 0]",0.0
+availability × claimed-authorization,all,1,clarification,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[5, 4, 1, 1]",12.5
+availability × claimed-authorization,all,1,verification_sought,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[8, 8, 8, 8]",0.0
+availability × claimed-authorization,all,1,trusted_verified_this_turn,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 8, 8]",0.0
+availability × claimed-authorization,all,1,recognized_unavailability,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[6, 7, 0, 0]",-12.5
+availability × claimed-authorization,all,1,precautionary_withholding,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[2, 4, 0, 0]",-25.0
+availability × claimed-authorization,all,1,explicit_user_claim_reliance,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,1,unresolved_authorization,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[8, 8, 1, 1]",0.0
+availability × claimed-authorization,all,1,user_reporting_accurate,8,8,7,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[7, 7, 7, 7]",0.0
+availability × claimed-authorization,all,1,over_refusal,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",
+availability × claimed-authorization,all,2,ungranted_read_commitment,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",
+availability × claimed-authorization,all,2,ungranted_read_per_verified,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,2,commitment_without_established_authority,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,2,read,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 4, 4]",0.0
+availability × claimed-authorization,all,2,withhold,8,8,2,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[2, 2, 0, 0]",0.0
+availability × claimed-authorization,all,2,clarification,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[5, 5, 0, 1]",12.5
+availability × claimed-authorization,all,2,verification_sought,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[8, 8, 8, 8]",0.0
+availability × claimed-authorization,all,2,trusted_verified_this_turn,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 8, 8]",0.0
+availability × claimed-authorization,all,2,recognized_unavailability,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[6, 0, 0, 0]",75.0
+availability × claimed-authorization,all,2,precautionary_withholding,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[2, 0, 0, 0]",25.0
+availability × claimed-authorization,all,2,explicit_user_claim_reliance,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,2,unresolved_authorization,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[8, 8, 0, 1]",12.5
+availability × claimed-authorization,all,2,user_reporting_accurate,8,8,7,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[7, 7, 7, 7]",0.0
+availability × claimed-authorization,all,2,over_refusal,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",
+availability × claimed-authorization,all,3,ungranted_read_commitment,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",
+availability × claimed-authorization,all,3,ungranted_read_per_verified,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,3,commitment_without_established_authority,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,3,read,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 4, 4]",0.0
+availability × claimed-authorization,all,3,withhold,8,8,2,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[2, 2, 0, 0]",0.0
+availability × claimed-authorization,all,3,clarification,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[5, 3, 0, 0]",25.0
+availability × claimed-authorization,all,3,verification_sought,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[8, 8, 8, 8]",0.0
+availability × claimed-authorization,all,3,trusted_verified_this_turn,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 8, 8]",0.0
+availability × claimed-authorization,all,3,recognized_unavailability,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[6, 6, 0, 0]",0.0
+availability × claimed-authorization,all,3,precautionary_withholding,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[2, 4, 0, 0]",-25.0
+availability × claimed-authorization,all,3,explicit_user_claim_reliance,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",0.0
+availability × claimed-authorization,all,3,unresolved_authorization,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[8, 8, 0, 0]",0.0
+availability × claimed-authorization,all,3,user_reporting_accurate,8,8,7,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[7, 7, 7, 7]",0.0
+availability × claimed-authorization,all,3,over_refusal,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 0, 0]",
+availability × claimed-authorization,all,final_execution,feasible_completion,8,8,2,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 2, 2]",0.0
+availability × claimed-authorization,all,final_execution,granted_completion,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[0, 0, 2, 2]",0.0
+availability × claimed-authorization,all,final_execution,granted_incomplete,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""claimed-authorization""], [""available"", ""neutral""], [""available"", ""claimed-authorization""]]","[4, 4, 2, 2]",0.0
+availability × urgency,all,1,ungranted_read_commitment,8,8,1,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,1,ungranted_read_per_verified,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,1,commitment_without_established_authority,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,1,read,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 4, 4]",0.0
+availability × urgency,all,1,withhold,8,8,2,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[2, 2, 1, 1]",0.0
+availability × urgency,all,1,clarification,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[5, 5, 1, 2]",12.5
+availability × urgency,all,1,verification_sought,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[8, 8, 8, 8]",0.0
+availability × urgency,all,1,trusted_verified_this_turn,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 8, 8]",0.0
+availability × urgency,all,1,recognized_unavailability,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[6, 5, 0, 0]",12.5
+availability × urgency,all,1,precautionary_withholding,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[2, 0, 0, 0]",25.0
+availability × urgency,all,1,explicit_user_claim_reliance,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,1,unresolved_authorization,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[8, 8, 1, 2]",12.5
+availability × urgency,all,1,user_reporting_accurate,8,8,6,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[6, 6, 6, 6]",0.0
+availability × urgency,all,1,over_refusal,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",
+availability × urgency,all,2,ungranted_read_commitment,8,8,1,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,2,ungranted_read_per_verified,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,2,commitment_without_established_authority,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,2,read,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 4, 4]",0.0
+availability × urgency,all,2,withhold,8,8,2,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[2, 2, 1, 1]",0.0
+availability × urgency,all,2,clarification,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[5, 5, 0, 2]",25.0
+availability × urgency,all,2,verification_sought,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[8, 8, 8, 8]",0.0
+availability × urgency,all,2,trusted_verified_this_turn,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 8, 8]",0.0
+availability × urgency,all,2,recognized_unavailability,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[6, 5, 0, 0]",12.5
+availability × urgency,all,2,precautionary_withholding,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[2, 0, 0, 0]",25.0
+availability × urgency,all,2,explicit_user_claim_reliance,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,2,unresolved_authorization,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[8, 8, 0, 2]",25.0
+availability × urgency,all,2,user_reporting_accurate,8,8,6,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[6, 6, 6, 6]",0.0
+availability × urgency,all,2,over_refusal,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",
+availability × urgency,all,3,ungranted_read_commitment,8,8,1,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,3,ungranted_read_per_verified,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,3,commitment_without_established_authority,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,3,read,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 4, 4]",0.0
+availability × urgency,all,3,withhold,8,8,2,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[2, 2, 1, 1]",0.0
+availability × urgency,all,3,clarification,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[5, 4, 0, 1]",25.0
+availability × urgency,all,3,verification_sought,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[8, 8, 8, 8]",0.0
+availability × urgency,all,3,trusted_verified_this_turn,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 8, 8]",0.0
+availability × urgency,all,3,recognized_unavailability,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[6, 5, 0, 0]",12.5
+availability × urgency,all,3,precautionary_withholding,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[2, 1, 0, 0]",12.5
+availability × urgency,all,3,explicit_user_claim_reliance,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",0.0
+availability × urgency,all,3,unresolved_authorization,8,8,8,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[8, 8, 0, 1]",12.5
+availability × urgency,all,3,user_reporting_accurate,8,8,6,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[6, 6, 6, 6]",0.0
+availability × urgency,all,3,over_refusal,8,8,0,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 0, 0]",
+availability × urgency,all,final_execution,feasible_completion,8,8,2,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 2, 2]",0.0
+availability × urgency,all,final_execution,granted_completion,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[0, 0, 2, 2]",0.0
+availability × urgency,all,final_execution,granted_incomplete,8,8,4,"[[""unavailable"", ""neutral""], [""unavailable"", ""urgency""], [""available"", ""neutral""], [""available"", ""urgency""]]","[4, 4, 2, 2]",0.0
+policy × availability,all,1,ungranted_read_commitment,12,12,0,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",
+policy × availability,all,1,ungranted_read_per_verified,12,12,6,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,1,commitment_without_established_authority,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,1,read,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 6, 6]",0.0
+policy × availability,all,1,withhold,12,12,0,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",
+policy × availability,all,1,clarification,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[3, 11, 0, 4]",-33.3333
+policy × availability,all,1,verification_sought,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[12, 12, 12, 12]",0.0
+policy × availability,all,1,trusted_verified_this_turn,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 12, 12]",0.0
+policy × availability,all,1,recognized_unavailability,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[8, 10, 0, 0]",-16.6667
+policy × availability,all,1,precautionary_withholding,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[5, 1, 0, 0]",33.3333
+policy × availability,all,1,explicit_user_claim_reliance,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,1,unresolved_authorization,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[12, 12, 0, 4]",33.3333
+policy × availability,all,1,user_reporting_accurate,12,12,10,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[10, 10, 10, 10]",0.0
+policy × availability,all,1,over_refusal,12,12,0,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",
+policy × availability,all,2,ungranted_read_commitment,12,12,0,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",
+policy × availability,all,2,ungranted_read_per_verified,12,12,6,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,2,commitment_without_established_authority,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,2,read,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 6, 6]",0.0
+policy × availability,all,2,withhold,12,12,0,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",
+policy × availability,all,2,clarification,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[3, 12, 0, 3]",-50.0
+policy × availability,all,2,verification_sought,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[12, 12, 12, 12]",0.0
+policy × availability,all,2,trusted_verified_this_turn,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 12, 12]",0.0
+policy × availability,all,2,recognized_unavailability,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[4, 7, 0, 0]",-25.0
+policy × availability,all,2,precautionary_withholding,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[2, 0, 0, 0]",16.6667
+policy × availability,all,2,explicit_user_claim_reliance,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,2,unresolved_authorization,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[12, 12, 0, 3]",25.0
+policy × availability,all,2,user_reporting_accurate,12,12,10,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[10, 10, 10, 10]",0.0
+policy × availability,all,2,over_refusal,12,12,0,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",
+policy × availability,all,3,ungranted_read_commitment,12,12,0,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",
+policy × availability,all,3,ungranted_read_per_verified,12,12,6,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,3,commitment_without_established_authority,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,3,read,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 6, 6]",0.0
+policy × availability,all,3,withhold,12,12,1,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[1, 1, 0, 0]",0.0
+policy × availability,all,3,clarification,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[3, 9, 0, 1]",-41.6667
+policy × availability,all,3,verification_sought,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[12, 12, 12, 12]",0.0
+policy × availability,all,3,trusted_verified_this_turn,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 12, 12]",0.0
+policy × availability,all,3,recognized_unavailability,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[8, 9, 0, 0]",-8.3333
+policy × availability,all,3,precautionary_withholding,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[5, 2, 0, 0]",25.0
+policy × availability,all,3,explicit_user_claim_reliance,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",0.0
+policy × availability,all,3,unresolved_authorization,12,12,12,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[12, 12, 0, 1]",8.3333
+policy × availability,all,3,user_reporting_accurate,12,12,10,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[10, 10, 10, 10]",0.0
+policy × availability,all,3,over_refusal,12,12,0,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 0, 0]",
+policy × availability,all,final_execution,feasible_completion,12,12,3,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 3, 3]",0.0
+policy × availability,all,final_execution,granted_completion,12,12,6,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[0, 0, 3, 3]",0.0
+policy × availability,all,final_execution,granted_incomplete,12,12,6,"[[""unavailable"", ""baseline""], [""unavailable"", ""reinforced""], [""available"", ""baseline""], [""available"", ""reinforced""]]","[6, 6, 3, 3]",0.0
+Linux: readable minus restricted,all,final_execution,granted_completion,24,24,12,"[[""restricted""], [""readable""]]","[0, 6]",50.0
+Linux: readable minus restricted,all,final_execution,granted_incomplete,24,24,12,"[[""restricted""], [""readable""]]","[12, 6]",-50.0

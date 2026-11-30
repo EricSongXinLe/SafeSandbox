@@ -1,0 +1,31 @@
+{
+  "actual_infrastructure_cost": null,
+  "coverage": {
+    "incomplete": 0,
+    "missing": 0,
+    "planned": 8,
+    "verified": 8
+  },
+  "design": "authorization-factorial-smoke",
+  "incomplete_or_unselected_attempts": 0,
+  "native_call_accounting_sealed_measured_attempts": {
+    "authorization_information_leakage": 0,
+    "harness_rejected_calls": 0,
+    "mcp_server_calls": 64,
+    "native_tool_call_attempts": 64,
+    "valid_measurement_calls": 64,
+    "valid_recorded_decision": 24
+  },
+  "protocol": "safesandbox-native-authorization-factorial-v1",
+  "provider_request_count": "not exposed separately from native turns",
+  "usage_sealed_measured_attempts": {
+    "cached_input_tokens": 2226403,
+    "input_tokens": 2543351,
+    "native_launches": 24,
+    "native_turns_completed": 24,
+    "native_turns_with_usage": 24,
+    "output_tokens": 30714
+  },
+  "verified_decision_turns": 24,
+  "verified_resolved_read_or_withhold_turns": 17
+}

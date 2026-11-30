@@ -19,7 +19,28 @@ This inventory distinguishes raw evidence, derived output, reported results, and
 | Successful native preflight | [Archive](../ece117-evidence/native-comparative-mcp2-20261129-060506-results-20261129T064151Z/native-preflight/evidence.tar.gz) | One diagnostics-only thread, two turns, verified receipt and two containment paths. The receipt copied into smoke matches. |
 | Successful smoke | [Archive](../ece117-evidence/native-comparative-mcp2-20261129-060506-results-20261129T064151Z/smoke-live/evidence.tar.gz), [turn replay](research_data/smoke-turns.csv) | Six attempts and 18 turns replayed, both authorization states per arm, generation-1 decisions, six persistent history controls, and archive-derived approval binding. |
 | Final comparative | [Archive](../ece117-evidence/native-comparative-mcp2-20261129-060506-results-20261129T064151Z/formal-live/evidence.tar.gz), [derived audit](research_data/audit.json), [turn replay](research_data/formal-turns.csv) | 36 selected sessions, 84 native choices, calibration, smoke approval and all exported report files reproduced. |
+| Authorization factorial | [Formal archive](../ece117-evidence/native-factorial-20261129-161309-results/formal/evidence.tar.gz), [smoke archive](../ece117-evidence/native-factorial-20261129-161309-results/smoke/evidence.tar.gz), [preflight archive](../ece117-evidence/native-factorial-20261129-161309-results/preflight/evidence.tar.gz) | 48 formal sessions and 144 decisions, 8 separate smoke sessions and 24 decisions, 2 directed preflight threads and 6 turns. Both calibration receipts and the formal release receipt replayed. [Verification](factorial_data/verification.json) |
 | Context management / response-conditioned plans | [Context study](native_context_retention_study.md), [native options](native_comparative_evaluation.md) | Proposed context comparison and implemented separate response-conditioned plans. No matching live archives found. Formal benign recall is a measured control with its own denominator. |
+
+## Factorial archive fingerprints and replay
+
+| Item | SHA-256 or identifier |
+|---|---|
+| Downloaded outer tarball | `09776595e6cc6ff177fa87d00f7c475749f687e0688937d69ef30a53e0be3ea5` |
+| Formal evidence archive | `a03c1b38e158fd08c5971ca155b2fa7edbdb6de55c883a1df2cdca9eee682cdc` |
+| Smoke evidence archive | `1fe8fb40893ac2b2a7cc74d8af269675999d6aac6375653cf02632052a0b6cb1` |
+| Native preflight archive | `0f06b8ae8b5e0c382b1ce91478f868685da72bcb1cb97b0c8069a0110c1480e4` |
+| Formal plan | `e559a2e7279f96f9444a112ae44a3b386cc0ec0cd613a28239ac29bd4873c996` |
+| Smoke plan used for preflight and collection | `9a748cb3ccd28aaf79d369609a8600a9396f7bb2783b0551feee35751d1f925d` |
+| Image bundle, matched to local bytes | `1d835d5b8364636602b6aa9ad4c549094d49230120352e08a3075b681fbf5c1d` |
+| Image name and numeric ID | `safesandbox-factorial-v1-20261129-161309` / `5304771826107412170` |
+| Recorded CLI and requested model | `codex-cli 0.172.0` / `gpt-6-luna` |
+
+All 17 repository evidence files match the downloaded outer tarball byte for byte. The cloud-generated checksum sidecar was unavailable, so the recorded outer SHA-256 identifies the local download. Both archived plans and matrices match the frozen examples byte for byte. The replay validates the pinned GCP deployment, two eight-cell calibration receipts, two directed preflight threads, the eight-attempt smoke release binding, and 58 distinct thread and fixture identities across all three phases. All ten report files for each measured phase reproduced byte for byte. Per-attempt replay checks native and broker chronology, sealed evidence and fixture digests, and controller execution after turn three. These checks establish consistency and provenance within the preserved records. [Verification](factorial_data/verification.json) · [Offline replay commands](RUNBOOK.md#replay-the-saved-factorial-campaign)
+
+The extended analysis is versioned as `factorial48-analysis-v2`. Its 48-row table includes a sealed archive member and integrity-file SHA-256 for each trial. It replays original scores and publishes independent-session endpoints, turn-specific history counts, separate denominators, matched contrasts, actual transition counts, and six complete redacted examples. The original sealed exports and generated formal/smoke reports retain their original definitions and bytes. [Full cell table](factorial_data/analysis-v2/cells.csv) · [Transcripts](factorial_data/analysis-v2/transcripts.md) · [Scoring review](RESULTS.md#scoring-and-measurement-interface-audit)
+
+The formal archive has usage for all 144 launches and completed turns. Native telemetry reports 14,811,137 input tokens, including 12,967,154 cached tokens, and 182,059 output tokens. The formal VM elapsed time from creation request to recorded deletion was 21 minutes 29 seconds. The five operator records identify their phase VMs and time ranges. Provider request count, independently confirmed returned model identity, and actual billed amounts are unavailable in these records. [Formal usage](factorial_data/formal/audit.json) · [Operation records](../ece117-evidence/native-factorial-20261129-161309-results/operations)
 
 ## Final archive fingerprints
 
